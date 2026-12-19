@@ -1,0 +1,52 @@
+/* PROCA MCP · Copyright (C) 2026 PROCA · https://procaed.com · SPDX-License-Identifier: AGPL-3.0-only */
+:root { color-scheme: dark; font: 13px/1.4 "Segoe UI", system-ui, sans-serif; --bg: #0d1a1c; --panel: #142729; --line: #2f4646; --text: #edf5ef; --muted: #a3b8b4; --accent: #97e6cd; --mal: #f6a184; --duda: #eacb8e; --mono: "Cascadia Code", Consolas, monospace; }
+* { box-sizing: border-box } [hidden] { display: none !important }
+html, body { height: 100% } body { margin: 0; background: var(--bg); color: var(--text); overflow: hidden }
+h1, h2, p, ul, dl, dd { margin: 0 } ul { padding: 0; list-style: none }
+select, input, button { font: inherit } select, input[type=number] { width: 100%; min-width: 0; border: 1px solid #49605c; border-radius: 5px; background: #102022; color: var(--text); padding: 4px 6px }
+input[type=range] { width: 100%; accent-color: var(--accent) } input[type=checkbox] { accent-color: var(--accent) }
+select:focus-visible, input:focus-visible, button:focus-visible, .soltar:focus-visible { outline: 2px solid #b4ffd3; outline-offset: 1px }
+
+.barra { height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #f9fbfa; color: #243732; border-bottom: 1px solid #cdd8d2 }
+.marca { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 650; letter-spacing: .02em; white-space: nowrap } .marca strong { font-weight: 450; color: #33594d }
+.marca i { width: 24px; height: 25px; display: grid; place-items: center; background: #97e6cd; color: #17322d; border-radius: 7px 3px 7px 3px; font: italic 800 18px Arial }
+.sep { width: 1px; height: 17px; background: #bdcec6 } h1 { font-size: 13px; font-weight: 570; overflow-wrap: anywhere }
+.aviso { font: 600 10.5px var(--mono); letter-spacing: .02em; color: #7a2a10; background: #fde9df; border: 1px solid #efb9a2; border-radius: 4px; padding: 3px 7px; white-space: nowrap }
+.aviso.suave { color: #6a4c0c; background: #fbf1d6; border-color: #e6cf8e }
+.conexion { margin-left: auto; display: flex; align-items: center; gap: 7px; color: #4b635a; font-size: 11.5px; white-space: nowrap } .conexion i { width: 7px; height: 7px; border-radius: 50%; background: #8e9f99 } .conexion i.bien { background: #32866a } .conexion i.ocupado { background: #d99a3c } .conexion i.mal { background: #c4512c }
+.progreso { height: 3px; background: #dfe7e3 } .progreso i { display: block; height: 100%; width: 0; background: #2f8f72; transition: width .3s }
+
+.mesa { height: calc(100dvh - 51px); display: grid; grid-template-columns: 284px minmax(0, 1fr) 348px }
+.panel { background: var(--panel); overflow-y: auto; scrollbar-width: thin; padding: 6px 14px 20px; border-right: 1px solid var(--line) } #panelResultado { border-right: 0; border-left: 1px solid var(--line) }
+.panel h2 { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .07em; color: #c7dbd4; margin: 16px 0 8px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline } .panel h2:first-child { border-top: 0; margin-top: 4px }
+.cuenta { font: 10.5px var(--mono); text-transform: none; letter-spacing: 0; color: var(--muted) }
+.campo { display: grid; gap: 3px; font-size: 11.5px; color: var(--muted); margin-bottom: 8px } .rotulo { display: flex; justify-content: space-between; align-items: baseline; gap: 8px } .campo output { color: var(--accent); font: 11px var(--mono); white-space: nowrap }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px } .nota { font-size: 11px; color: var(--muted); line-height: 1.45 }
+.capas li { display: grid; grid-template-columns: 14px 1fr auto; gap: 7px; align-items: center; font-size: 11px; padding: 2px 0; color: #cfe0da } .capas i { width: 14px; height: 10px; border-radius: 2px; border: 1px solid #0006 } .capas span:last-child { font: 10.5px var(--mono); color: var(--muted) }
+.unidades li { border: 1px solid var(--line); border-radius: 6px; padding: 7px 8px; margin-bottom: 6px; background: #112224 }
+.unidades .nombre { font-weight: 600; font-size: 12px; overflow-wrap: anywhere; word-break: break-word }
+.unidades .fila { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin-top: 5px; font-size: 11px; color: #cfe0da } .unidades label { display: inline-flex; align-items: center; gap: 4px }
+.etiqueta { font: 10px var(--mono); border: 1px solid #5d7a72; border-radius: 3px; padding: 0 4px; color: var(--muted) } .etiqueta.duda { color: var(--duda); border-color: #8a7748 } .etiqueta.bien { color: var(--accent); border-color: #4d8573 }
+.enlace { background: none; border: 0; padding: 0; color: var(--accent); font-size: 11px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px }
+
+.visor { position: relative; min-width: 0; background: #fff; overflow: hidden } .lienzo, .lienzo canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block } .lienzo { touch-action: none }
+.visor.viejo .lienzo { opacity: .55 }
+.mensaje { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); max-width: 80%; background: #fff3ec; color: #7a2a10; border: 1px solid #efb9a2; border-radius: 6px; padding: 8px 12px; font-size: 12px; z-index: 2 }
+.recorrido { position: absolute; left: 12px; right: 12px; bottom: 10px; display: grid; grid-template-columns: minmax(180px, 1fr) auto; gap: 4px 14px; align-items: center; background: #142729f2; border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-size: 11.5px }
+.recorrido > label { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; color: var(--muted) } .recorrido output { font: 11px var(--mono); color: var(--accent); white-space: nowrap }
+.capasVisor { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 3px 13px; color: #cfe0da } .capasVisor label { display: inline-flex; align-items: center; gap: 5px } .capasVisor i { width: 10px; height: 3px; border-radius: 2px; display: inline-block }
+
+.regla { display: grid; grid-template-columns: 15px 1fr; gap: 6px; padding: 5px 0; border-bottom: 1px solid #223838; font-size: 11.5px } .regla b { font-weight: 600 } .regla p { color: var(--muted); font-size: 11px; overflow-wrap: anywhere }
+.regla .marca-r { font: 700 12px var(--mono); line-height: 1.5 } .regla.si .marca-r { color: var(--accent) } .regla.no .marca-r, .regla.no b { color: var(--mal) } .regla.no { background: #2a1d18; margin: 0 -6px; padding-inline: 6px; border-radius: 4px } .regla.duda .marca-r { color: var(--duda) }
+.grupo { font: 600 11px var(--mono); color: #c7dbd4; margin: 10px 0 2px; overflow-wrap: anywhere }
+dl.datos { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; font-size: 11.5px; margin-bottom: 8px } dl.datos dt { color: #bdceca } dl.datos dd { font: 11px var(--mono); text-align: right } dl.datos dd.no { color: var(--mal) }
+table.ops { width: 100%; border-collapse: collapse; font-size: 11px } table.ops th { text-align: left; font-weight: 500; color: var(--muted); padding: 2px 0; border-bottom: 1px solid var(--line) } table.ops td { padding: 2px 0; border-bottom: 1px solid #223838 } table.ops td.n, table.ops th.n { text-align: right; font-family: var(--mono) }
+.reparto { display: flex; height: 9px; border-radius: 2px; overflow: hidden; border: 1px solid #0006; margin: 3px 0 2px } .reparto i { display: block; height: 100% }
+.archivos li { padding: 3px 0; font-size: 11.5px; overflow-wrap: anywhere } .archivos a { color: var(--accent); text-underline-offset: 2px }
+
+.soltar { position: fixed; inset: 51px 0 0; z-index: 10; display: none; place-items: center; text-align: center; background: #f4f7f5; color: #243732; cursor: pointer; padding: 24px }
+.soltar > div { border: 2px dashed #9db8ad; border-radius: 14px; padding: 46px 54px; max-width: 640px } .soltar .grande { font-size: 22px; font-weight: 600; margin-bottom: 10px } .soltar p { font-size: 13px; color: #4b635a; margin-top: 6px } .soltar .nota { color: #6b8178 }
+body.vacio .soltar, body.arrastrando .soltar { display: grid } body.arrastrando .soltar { background: #e4f3eccc } body.arrastrando .soltar > div { border-color: #2f8f72; background: #fff }
+
+@media (max-width: 1120px) { .mesa { grid-template-columns: 230px minmax(0, 1fr) 290px } .aviso.suave { display: none } }
+@media (max-width: 860px) { .mesa { grid-template-columns: 1fr; grid-template-rows: 46dvh auto auto; overflow-y: auto } .visor { order: -1 } .panel { border: 0; border-top: 1px solid var(--line) } body { overflow: auto } }

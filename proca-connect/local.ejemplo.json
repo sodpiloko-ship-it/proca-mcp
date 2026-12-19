@@ -1,0 +1,8 @@
+{
+  "_doc": "Copia este archivo como local.json para ajustar módulos sólo en este equipo. Cualquier campo de modulos.json se puede cambiar por id. El ejemplo abre el articulador directo en un caso. Ojo: el origen debe ser la versión completa (con impreso.py, guia.py y mcp_articulador.py); una copia sin ellos aparece como «Falta instalar».",
+  "modulos": {
+    "articulador": {
+      "abrir": "/#20261217-192602-4a58"
+    }
+  }
+}

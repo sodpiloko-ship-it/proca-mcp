@@ -1,0 +1,39 @@
+{
+ "fuente": "MMDental 469, https://doi.org/10.6084/m9.figshare.28505276 (CC BY 4.0)",
+ "de_donde": "plan.json del 2026-12-18 (plan3.py): pared y conducto medidos al buscar las posiciones",
+ "tolerancia_mm": 0.15,
+ "implantes": {
+  "13": {
+   "pared_hueso_mm": 1.09,
+   "conducto_mm": null
+  },
+  "23": {
+   "pared_hueso_mm": 1.08,
+   "conducto_mm": null
+  },
+  "16": {
+   "pared_hueso_mm": 1.06,
+   "conducto_mm": null
+  },
+  "26": {
+   "pared_hueso_mm": 1.06,
+   "conducto_mm": null
+  },
+  "42": {
+   "pared_hueso_mm": 1.25,
+   "conducto_mm": 12.96
+  },
+  "32": {
+   "pared_hueso_mm": 1.27,
+   "conducto_mm": 9.94
+  },
+  "45": {
+   "pared_hueso_mm": 1.05,
+   "conducto_mm": 3.21
+  },
+  "35": {
+   "pared_hueso_mm": 1.12,
+   "conducto_mm": 2.14
+  }
+ }
+}

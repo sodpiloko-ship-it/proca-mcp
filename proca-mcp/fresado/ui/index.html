@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>PROCA Fresado</title>
+  <link rel="stylesheet" href="/ui/style.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three.module.min.js","three/addons/":"/vendor/jsm/"}}</script>
+</head>
+<body class="vacio">
+  <header class="barra">
+    <span class="marca"><i>P</i>PROCA <strong>Fresado</strong></span>
+    <span class="sep"></span>
+    <h1 id="nombreTrabajo">Sin trabajo</h1>
+    <span class="aviso" id="avisoMaquina">NO VALIDADO EN MÁQUINA · comprobado sólo en simulación</span>
+    <span class="aviso suave" id="avisoDisco" hidden>Disco de ejemplo: el color no es real</span>
+    <span class="conexion"><i id="punto"></i><span id="etapa">Esperando piezas</span></span>
+  </header>
+  <div class="progreso"><i id="barraProgreso"></i></div>
+
+  <main class="mesa">
+    <aside class="panel" id="panelTrabajo">
+      <h2>Disco</h2>
+      <label class="campo">Material y capas<select id="disco"></select></label>
+      <div class="dos">
+        <label class="campo">Grosor (mm)<select id="grosor"></select></label>
+        <label class="campo">Contracción<input id="factor" type="number" min="1" max="1.4" step="0.001"></label>
+      </div>
+      <ul class="capas" id="leyendaCapas"></ul>
+
+      <h2>Color</h2>
+      <label class="campo">Ligadura entre unidades
+        <select id="ligadura">
+          <option value="sonrisa">Línea de sonrisa (inclinación y altura compartidas)</option>
+          <option value="borde">Cada unidad por su borde incisal</option>
+        </select>
+      </label>
+      <label class="campo">Plano de sonrisa (hacia incisal)
+        <select id="sonrisa">
+          <option value="auto">Sin dato: promedio de los ejes (estimado)</option>
+          <option value="z+">Eje +Z de los archivos</option>
+          <option value="z-">Eje −Z de los archivos</option>
+          <option value="y+">Eje +Y de los archivos</option>
+          <option value="y-">Eje −Y de los archivos</option>
+          <option value="x+">Eje +X de los archivos</option>
+          <option value="x-">Eje −X de los archivos</option>
+          <option value="diseno" hidden>El que mandó el diseño</option>
+        </select>
+      </label>
+      <label class="campo"><span class="rotulo">Transición desde el borde incisal <output id="distanciaVal"></output></span>
+        <input id="distancia" type="range" min="0.5" max="6" step="0.1">
+      </label>
+      <div class="dos">
+        <label class="campo">Frontera de capa n.º<input id="frontera" type="number" min="1" max="8" step="1"></label>
+        <label class="campo">Inclinación máx. (°)<input id="inclinacion" type="number" min="0" max="35" step="1"></label>
+      </div>
+
+      <h2>Conectores</h2>
+      <div class="dos">
+        <label class="campo">Cantidad<input id="conCantidad" type="number" min="1" max="6" step="1"></label>
+        <label class="campo">Quedan en pie<input id="conConservar" type="number" min="0" max="6" step="1"></label>
+      </div>
+
+      <h2>Cálculo</h2>
+      <label class="campo">Resolución
+        <select id="celda">
+          <option value="0.1">Rápida · 0.10 mm</option>
+          <option value="0.06">Normal · 0.06 mm</option>
+          <option value="0.04">Fina · 0.04 mm</option>
+        </select>
+      </label>
+
+      <h2>Unidades</h2>
+      <ul class="unidades" id="unidades"></ul>
+      <p class="nota">Suelta más STL sobre la página para sumarlos al trabajo.</p>
+    </aside>
+
+    <section class="visor" id="visor">
+      <div class="lienzo" id="lienzo"></div>
+      <div class="mensaje" id="mensaje" hidden></div>
+      <div class="recorrido">
+        <label>Recorrido <input id="avance" type="range" min="0" max="1000" value="1000"></label>
+        <output id="opActual">Sin trayectorias</output>
+        <div class="capasVisor" id="conmutadores"></div>
+      </div>
+    </section>
+
+    <aside class="panel" id="panelResultado">
+      <h2>Reglas <span class="cuenta" id="cuentaReglas"></span></h2>
+      <div id="reglas"><p class="nota">Aparecen en cuanto haya piezas.</p></div>
+      <h2>Verificación del programa</h2>
+      <div id="verificacion"><p class="nota">Se simula el programa tal como queda escrito.</p></div>
+      <h2>Programa</h2>
+      <div id="programa"></div>
+      <h2>Cotas para replicar a mano</h2>
+      <div id="cotas"></div>
+      <h2>Archivos</h2>
+      <ul class="archivos" id="archivos"></ul>
+    </aside>
+  </main>
+
+  <div class="soltar" id="soltar">
+    <div>
+      <p class="grande">Suelta aquí los STL de las coronas</p>
+      <p>Se colocan en el disco, se generan las trayectorias y se simula el programa sin pedir nada más.</p>
+      <p class="nota">Los archivos no salen de esta computadora. También puedes hacer clic para elegirlos.</p>
+    </div>
+    <input id="archivosEntrada" type="file" accept=".stl" multiple hidden>
+  </div>
+  <script type="module" src="/ui/app.js"></script>
+</body>
+</html>

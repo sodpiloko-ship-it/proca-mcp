@@ -1,0 +1,7 @@
+# Registros y datos de la instalación de este equipo
+estado/
+# Ajustes de este equipo (otra carpeta de origen para un módulo)
+local.json
+# Se compila de tray.cs al instalar
+ConnectTray.exe
+__pycache__/

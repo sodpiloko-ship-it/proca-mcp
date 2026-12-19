@@ -1,0 +1,125 @@
+/* PROCA MCP · Copyright (C) 2026 PROCA · https://procaed.com · SPDX-License-Identifier: AGPL-3.0-only */
+:root{--bg:#ece7dd;--ink:#1d2430;--ink2:#566070;--linea:#d9d2c4;--tarjeta:rgba(252,250,245,.93);--teal:#0f8f7e;--ambar:#d98a0b;--rojo:#d23a2f;--ok:#2f8f4e;--azul:#2d5b9a;--col:468px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+#lienzo{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;touch-action:none}
+body.modo-historia #lienzo{cursor:default}
+body.modo-taller #lienzo{cursor:crosshair}
+#etiquetas{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.etq{position:absolute;transform:translate(10px,-50%);background:#1d2430;color:#fff;font-size:12px;padding:3px 9px 3px 8px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .35s}
+.etq.on{opacity:.94}
+.etq::before{content:"";position:absolute;left:-10px;top:50%;width:10px;height:1px;background:#1d2430}
+.marca{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 22px;pointer-events:none}
+.marca a{pointer-events:auto;color:var(--ink);text-decoration:none;font-size:17px;letter-spacing:.02em}
+.marca b{font-weight:700}
+.sello{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--linea);padding:2px 8px;border-radius:999px;background:rgba(252,250,245,.7)}
+main{position:relative;z-index:3;width:var(--col);pointer-events:none}
+.cap{min-height:100vh;display:flex;align-items:center;padding:70px 0 40px 22px}
+.cap.taller{align-items:flex-start;min-height:100vh}
+.tarjeta{pointer-events:auto;background:var(--tarjeta);backdrop-filter:blur(8px);border:1px solid var(--linea);border-radius:14px;padding:22px 24px;box-shadow:0 10px 30px rgba(40,34,20,.08);width:100%}
+.tarjeta.panel{position:sticky;top:58px;max-height:calc(100vh - 76px);overflow:auto}
+.sobre{margin:0 0 6px;font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--teal);font-weight:600}
+h1{font:600 31px/1.15 Georgia,"Times New Roman",serif;margin:0 0 12px}
+h2{font:600 22px/1.2 Georgia,"Times New Roman",serif;margin:0 0 12px}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);margin:16px 0 6px}
+p{margin:0 0 10px}
+.pista,.nota{color:var(--ink2);font-size:13px}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.lista li{display:flex;gap:10px;align-items:flex-start}
+.lista li>b{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px}
+.c-corona{background:#f7f5ef;box-shadow:inset 0 0 0 1.5px #1d2430}.c-munon{background:#aebccd}.c-margen{background:var(--teal)}.c-vecino{background:#e9dfc2}.c-ant{background:#8ea4c4}
+.espacios{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.dato{border:1px solid var(--linea);border-radius:10px;padding:8px 10px;background:#fff}
+.dato b{display:block;font:600 20px Georgia,serif;color:var(--ink)}
+.dato span{font-size:12px;color:var(--ink2)}
+.fallo{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--linea);border-left:4px solid var(--ok);border-radius:10px;background:#fff;padding:10px 12px;margin:8px 0 12px;min-height:58px}
+.fallo b{flex:none;font-size:13px;min-width:20px}
+.fallo.mal{border-left-color:var(--rojo)}
+.fallo.aviso{border-left-color:var(--ambar)}
+.antes-despues{display:flex;gap:8px;margin:4px 0}
+.chip,.boton{font:inherit;font-size:13px;border:1px solid var(--linea);background:#fff;color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;text-decoration:none;display:inline-block}
+.chip.on,.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.boton{border-radius:10px;padding:9px 16px}
+.boton.principal{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}
+.boton:disabled{opacity:.45;cursor:not-allowed}
+.boton.sec:hover,.chip:hover{border-color:var(--ink)}
+.pasos{display:flex;list-style:none;margin:0 0 14px;padding:0;gap:6px}
+.pasos li{flex:1}
+.pasos button{width:100%;font:inherit;font-size:13px;border:1px solid var(--linea);background:#fff;border-radius:10px;padding:7px 4px;cursor:pointer;display:flex;gap:6px;align-items:center;justify-content:center}
+.pasos i{font-style:normal;width:19px;height:19px;border-radius:50%;background:var(--linea);display:grid;place-items:center;font-size:11px;font-weight:700}
+.pasos li.on button{border-color:var(--teal);background:#eaf6f3;font-weight:600}
+.pasos li.on i{background:var(--teal);color:#fff}
+.pasos li.hecho i{background:var(--ok);color:#fff}
+.pasos button:disabled{opacity:.45;cursor:not-allowed}
+.fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.verif{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.verif li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px}
+.verif .p{flex:none;width:16px;height:16px;border-radius:50%;margin-top:3px;background:var(--ok);display:grid;place-items:center;color:#fff;font-size:10px}
+.verif .p.mal{background:var(--rojo)}.verif .p.aviso{background:var(--ambar)}.verif .p.nada{background:var(--linea)}
+.verif small{display:block;color:var(--ink2);font-size:12px}
+.puntos{display:grid;gap:4px;max-height:200px;overflow:auto;margin:6px 0;padding-right:4px}
+.pto{display:grid;grid-template-columns:22px 1fr auto auto;gap:6px;align-items:center;font-size:12.5px;border:1px solid transparent;border-radius:8px;padding:2px 4px}
+.pto.sel{border-color:var(--ink);background:#fff}
+.pto i{font-style:normal;color:var(--ink2);text-align:right}
+.pto .modo{font-size:11.5px;border-radius:999px;padding:1px 9px;border:1px solid var(--teal);color:var(--teal);background:#fff;cursor:pointer}
+.pto .modo.v{border-color:var(--ambar);color:#8a5600;background:#fff6e2}
+.pto button.x{border:0;background:none;color:var(--ink2);cursor:pointer;font-size:15px}
+.ctrl{display:grid;grid-template-columns:128px 1fr 54px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.ctrl output{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:12px}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.tabs{display:flex;gap:6px;margin:6px 0 4px;flex-wrap:wrap}
+.leyenda{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin:6px 0}
+.leyenda b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.mono{font-family:Consolas,monospace;font-size:12px;word-break:break-all;color:var(--ink2)}
+.sw{display:flex;gap:8px;align-items:center;font-size:13px}
+#aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d2430;color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}
+#aviso.on{opacity:.95}
+@media (max-width:900px){
+  :root{--col:100vw}
+  #lienzo{height:46vh}
+  main{width:100%;margin-top:44vh;pointer-events:auto}
+  .cap{min-height:auto;padding:18px 12px}
+  .tarjeta.panel{position:static;max-height:none}
+  .marca{background:rgba(236,231,221,.9)}
+}
+.zona{display:grid;gap:2px;border:1.5px dashed var(--linea);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer;background:#fff;font-size:13px}
+.zona span{color:var(--ink2);font-size:12px}
+.zona.sobre{border-color:var(--teal);background:#eaf6f3}
+.zona.lista{border-style:solid;border-color:var(--teal)}
+
+/* tema-proca:inicio */
+/* PROCA MCP · Copyright (C) 2026 PROCA · https://procaed.com · SPDX-License-Identifier: AGPL-3.0-only */
+/* Tema PROCA Connect: los colores y formas del articulador (articulador-doble-bisagra/app/estilo.css).
+   Todos los módulos usan estas variables; lo propio de cada página va después, sin colores sueltos. */
+:root{
+  --pm-lote:'PM-fcacc38eddcc';
+  --tinta:#162337;--suave:#516177;--linea:#dce2e9;--marca:#112841;
+  --acento:#1556bf;--acento-fuerte:#163967;--acento-suave:#dbeaff;--acento-borde:#82adeb;--sobre:#e4eefc;
+  --panel:#fcfdfffa;--barra:#fafbfb;--fondo:#e6e9eb;--visor:radial-gradient(ellipse at 42% 36%,#f9fbfd,#d2dae3);
+  --sombra:0 6px 25px #10233d1a,0 1px 3px #10233d0e;--r:8px;--r-panel:15px;
+  --mal:#a3222d;--bien:#24664a;--der:#b04a12;--izq:#235a9e;--terminacion:#d6308f;
+  color-scheme:light;
+}
+body{font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--tinta);background:var(--fondo)}
+.proca-marca{font:900 21px/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:.09em;color:var(--marca)}
+.proca-panel{background:var(--panel);border:1px solid #fff;border-radius:var(--r-panel);box-shadow:var(--sombra)}
+button,select{font-family:inherit;color:var(--tinta);background:#fff;border:1px solid var(--linea);border-radius:var(--r);cursor:pointer}
+button:hover,select:hover{background:var(--sobre)}
+button.active,button[aria-pressed=true]{background:var(--acento-suave);color:var(--acento);border-color:var(--acento-borde)}
+button.principal,button.primary{background:var(--acento);border-color:var(--acento);color:#fff}
+button.principal:hover,button.primary:hover{background:var(--acento-fuerte);border-color:var(--acento-fuerte)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+/* PROCA MCP · Copyright (C) 2026 PROCA · https://procaed.com · SPDX-License-Identifier: AGPL-3.0-only */
+:root{--bg:#e6e9eb;--ink:#162337;--ink2:#516177;--tarjeta:#fcfdfffa;--teal:#1556bf;--azul:#235a9e;--rojo:#a3222d;--ok:#24664a}
+h1,h2,.dato b{font-family:"Segoe UI",system-ui,sans-serif;color:var(--marca)}
+.marca{background:transparent}
+.marca a b,.marca b{font-weight:900;letter-spacing:.09em;color:var(--marca)}
+.sello{background:var(--panel)}
+.tarjeta{border:1px solid #fff;border-radius:var(--r-panel);box-shadow:var(--sombra)}
+.chip,.boton,.pasos button{border-radius:var(--r)}
+.boton.principal:hover{background:var(--acento-fuerte)}
+.chip.on:hover,.chip[aria-pressed="true"]:hover{background:var(--ink)}
+.pasos li.on button{background:#eff5ff}
+/* tema-proca:fin */

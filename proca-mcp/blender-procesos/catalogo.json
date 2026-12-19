@@ -1,0 +1,410 @@
+{
+  "version": 2,
+  "nota": "Catálogo de procesos de geometría que Blender (sin interfaz) corre para PROCA R. Fuente única: lo leen el hub (ns/proceso.mjs) y el ejecutor (ejecutor.py). Cada proceso envuelve una función del motor Blender de R (proca-r/fuente/engine); los nombres y rangos de los parámetros son los de R. v2 (2026-11-12): se añaden bloqueo, alivio y unión. Los criterios son PROVISIONALES hasta que una persona responsable los fijen.",
+  "limites": {
+    "entrada_bytes_max": 157286400,
+    "triangulos_estimados_max": 3000000,
+    "muestras_desviacion": 20000,
+    "limite_s_min": 1,
+    "limite_s_max": 35,
+    "cola_max": 8
+  },
+  "procesos": {
+    "censo": {
+      "titulo": "Censo de malla",
+      "descripcion": "Mide la malla con el censo del motor de R: vértices, triángulos, cerrada, aristas de borde y no-manifold, vértices sueltos, volumen, caja y área. No escribe malla.",
+      "origen_r": "worker.topology",
+      "accion_r": null,
+      "entrada": {
+        "formato": "stl",
+        "requiere_cerrada": false
+      },
+      "salida": null,
+      "parametros": {},
+      "limite_s": 35,
+      "criterios": []
+    },
+    "cerrar": {
+      "titulo": "Cerrar Original con base",
+      "descripcion": "Cierra un escaneo abierto como lo hace «Preparar Original» en R: suaviza sólo el borde, tapa agujeros secundarios y añade faldón y base planos. No mueve la superficie dental. La entrada debe venir en el marco de R (Z de trabajo); no se reorienta.",
+      "origen_r": "preparation.close",
+      "accion_r": "prepare",
+      "entrada": {
+        "formato": "stl",
+        "requiere_cerrada": false
+      },
+      "salida": {
+        "archivo": "salida.stl",
+        "capa_r_sugerida": "original"
+      },
+      "parametros": {
+        "boundarySmooth": {
+          "tipo": "entero",
+          "min": 0,
+          "max": 50,
+          "defecto": 8,
+          "descripcion": "Iteraciones de suavizado del borde (cada punto del borde se mueve 0.6 mm como máximo)."
+        },
+        "baseDepth": {
+          "tipo": "numero",
+          "min": 0.5,
+          "max": 30,
+          "defecto": 3,
+          "unidad": "mm",
+          "descripcion": "Profundidad de la base bajo el punto más bajo de la malla."
+        }
+      },
+      "limite_s": 35,
+      "criterios": [
+        {
+          "id": "cerrada",
+          "descripcion": "La salida es una malla cerrada.",
+          "metrica": "salida.closed",
+          "op": "==",
+          "valor": true
+        },
+        {
+          "id": "anatomia_intacta",
+          "descripcion": "Ningún vértice de la entrada queda a más de 0.6 mm de la salida (sólo se mueve el borde, con ese tope).",
+          "metrica": "desviacion.entrada_a_salida.max",
+          "op": "<=",
+          "valor": 0.6,
+          "margen": 0.001
+        }
+      ]
+    },
+    "remallar": {
+      "titulo": "Remallar por vóxel",
+      "descripcion": "Remalla una malla CERRADA a un tamaño de vóxel uniforme con el remallado del motor de R (reintenta sin limpieza de polos si la primera pasada deja bordes). Mide la desviación respecto a la entrada.",
+      "origen_r": "worker.voxel_remesh",
+      "accion_r": null,
+      "entrada": {
+        "formato": "stl",
+        "requiere_cerrada": true
+      },
+      "salida": {
+        "archivo": "salida.stl",
+        "capa_r_sugerida": "referencia"
+      },
+      "parametros": {
+        "voxel": {
+          "tipo": "numero",
+          "min": 0.08,
+          "max": 0.6,
+          "defecto": 0.2,
+          "unidad": "mm",
+          "descripcion": "Tamaño de vóxel (rango de «voxel» en R)."
+        }
+      },
+      "limite_s": 35,
+      "criterios": [
+        {
+          "id": "cerrada",
+          "descripcion": "La salida es una malla cerrada.",
+          "metrica": "salida.closed",
+          "op": "==",
+          "valor": true
+        },
+        {
+          "id": "desviacion_p95",
+          "descripcion": "El 95 % de la salida queda a un vóxel o menos de la entrada.",
+          "metrica": "desviacion.salida_a_entrada.p95",
+          "op": "<=",
+          "valor_de": "voxel",
+          "factor": 1
+        },
+        {
+          "id": "cobertura_p95",
+          "descripcion": "El 95 % de la entrada queda a un vóxel o menos de la salida.",
+          "metrica": "desviacion.entrada_a_salida.p95",
+          "op": "<=",
+          "valor_de": "voxel",
+          "factor": 1
+        }
+      ]
+    },
+    "corte": {
+      "titulo": "Offset de corte",
+      "descripcion": "Copia desplazada hacia afuera por la normal de cada vértice, sin remallar (el «Corte» de R: la holgura es demasiado fina para un remallado). Requiere malla cerrada; conserva la topología.",
+      "origen_r": "worker.offset_copy",
+      "accion_r": "cut",
+      "entrada": {
+        "formato": "stl",
+        "requiere_cerrada": true
+      },
+      "salida": {
+        "archivo": "salida.stl",
+        "capa_r_sugerida": "corte"
+      },
+      "parametros": {
+        "offset": {
+          "tipo": "numero",
+          "min": 0,
+          "max": 1,
+          "defecto": 0.03,
+          "unidad": "mm",
+          "descripcion": "Desplazamiento por la normal (rango de «offset» en R)."
+        }
+      },
+      "limite_s": 35,
+      "criterios": [
+        {
+          "id": "cerrada",
+          "descripcion": "La salida es una malla cerrada.",
+          "metrica": "salida.closed",
+          "op": "==",
+          "valor": true
+        },
+        {
+          "id": "misma_topologia",
+          "descripcion": "La salida conserva el número de vértices de la entrada.",
+          "metrica": "salida.vertices",
+          "op": "==",
+          "valor_de_metrica": "entrada.vertices"
+        },
+        {
+          "id": "desplazamiento_acotado",
+          "descripcion": "Ningún punto de la salida queda más lejos de la entrada que el offset pedido.",
+          "metrica": "desviacion.salida_a_entrada.max",
+          "op": "<=",
+          "valor_de": "offset",
+          "factor": 1,
+          "margen": 0.001
+        }
+      ]
+    },
+    "bloqueo": {
+      "titulo": "Bloqueo de socavados",
+      "descripcion": "El «Bloqueo» de R: en el eje de inserción, extruye las caras que miran en contra de la dirección de trabajo (con ángulo de salida), las une con el Original y remalla por vóxel. Sólo añade material: el Original queda contenido. La entrada es el Original CERRADO (la salida de «cerrar»), en el marco de R.",
+      "origen_r": "worker.blockout",
+      "accion_r": "blockout",
+      "entrada": {
+        "formato": "stl",
+        "requiere_cerrada": true
+      },
+      "salida": {
+        "archivo": "salida.stl",
+        "capa_r_sugerida": "bloqueo"
+      },
+      "parametros": {
+        "normalThreshold": {
+          "tipo": "numero",
+          "min": -1,
+          "max": 1,
+          "defecto": 0,
+          "descripcion": "Umbral de la normal: se bloquean las caras con dot(normal, eje de inserción) · -direction ≤ umbral."
+        },
+        "draftAngle": {
+          "tipo": "numero",
+          "min": 0,
+          "max": 15,
+          "defecto": 3,
+          "unidad": "grados",
+          "descripcion": "Ángulo de salida de las paredes extruidas."
+        },
+        "extrusion": {
+          "tipo": "numero",
+          "min": 0.1,
+          "max": 60,
+          "defecto": 18,
+          "unidad": "mm",
+          "descripcion": "Profundidad de la extrusión a lo largo del eje de inserción."
+        },
+        "blockoutVoxel": {
+          "tipo": "numero",
+          "min": 0.08,
+          "max": 0.6,
+          "defecto": 0.3,
+          "unidad": "mm",
+          "descripcion": "Vóxel del remallado del bloqueo."
+        },
+        "direction": {
+          "tipo": "entero",
+          "min": -1,
+          "max": 1,
+          "valores": [
+            -1,
+            1
+          ],
+          "defecto": -1,
+          "descripcion": "Sentido de la extrusión sobre el eje de inserción: -1 o +1."
+        },
+        "insertionX": {
+          "tipo": "numero",
+          "min": -180,
+          "max": 180,
+          "defecto": 0,
+          "unidad": "grados",
+          "descripcion": "Inclinación del eje de inserción alrededor de X."
+        },
+        "insertionY": {
+          "tipo": "numero",
+          "min": -180,
+          "max": 180,
+          "defecto": 0,
+          "unidad": "grados",
+          "descripcion": "Inclinación del eje de inserción alrededor de Y."
+        }
+      },
+      "limite_s": 35,
+      "criterios": [
+        {
+          "id": "cerrada",
+          "descripcion": "La salida es una malla cerrada.",
+          "metrica": "salida.closed",
+          "op": "==",
+          "valor": true
+        },
+        {
+          "id": "contiene_original",
+          "descripcion": "El bloqueo sólo añade: ningún punto de la entrada queda fuera de la salida por más de un vóxel.",
+          "metrica": "desviacion.entrada_a_salida.fuera.max",
+          "op": "<=",
+          "valor_de": "blockoutVoxel",
+          "factor": 1
+        }
+      ]
+    },
+    "alivio": {
+      "titulo": "Alivio (malla de Trabajo)",
+      "descripcion": "El «Trabajo» de R por zonas: resta al Bloqueo los elipsoides de alivio, restaura el Original por unión y remalla por vóxel: (bloqueo − zonas) ∪ original. Sin zonas da la malla de Trabajo sin alivio. La entrada es el Bloqueo; el Original cerrado va en «entradas.original». Las zonas (centro, radio, intensidad, normal) las decide quien diseña; el motor de R comprueba que no se quite más volumen que el de las zonas.",
+      "origen_r": "worker.relief",
+      "accion_r": "relief",
+      "entrada": {
+        "formato": "stl",
+        "requiere_cerrada": true,
+        "adicionales": {
+          "original": {
+            "formato": "stl",
+            "requiere_cerrada": true,
+            "descripcion": "El Original cerrado del que salió el Bloqueo (la salida de «cerrar»)."
+          }
+        }
+      },
+      "salida": {
+        "archivo": "salida.stl",
+        "capa_r_sugerida": "alivio"
+      },
+      "parametros": {
+        "voxel": {
+          "tipo": "numero",
+          "min": 0.08,
+          "max": 0.6,
+          "defecto": 0.2,
+          "unidad": "mm",
+          "descripcion": "Vóxel del remallado de la malla de Trabajo."
+        },
+        "zones": {
+          "tipo": "zonas",
+          "max": 100,
+          "defecto": [],
+          "descripcion": "Zonas de alivio: lista de {center:[x,y,z] mm, radius, strength, normal:[x,y,z]}. El semieje normal del elipsoide es radius·strength.",
+          "zona": {
+            "radius": {
+              "min": 0.1,
+              "max": 15,
+              "defecto": 1.5,
+              "unidad": "mm"
+            },
+            "strength": {
+              "min": 0,
+              "max": 1,
+              "defecto": 1
+            },
+            "normal": {
+              "defecto": [
+                0,
+                0,
+                1
+              ]
+            },
+            "coordenada_max": 10000
+          }
+        }
+      },
+      "limite_s": 35,
+      "criterios": [
+        {
+          "id": "cerrada",
+          "descripcion": "La salida es una malla cerrada.",
+          "metrica": "salida.closed",
+          "op": "==",
+          "valor": true
+        },
+        {
+          "id": "contiene_original",
+          "descripcion": "El Original queda contenido: ningún punto suyo queda fuera de la salida por más de un vóxel.",
+          "metrica": "desviacion.original_a_salida.fuera.max",
+          "op": "<=",
+          "valor_de": "voxel",
+          "factor": 1
+        },
+        {
+          "id": "solo_quita",
+          "descripcion": "El alivio no añade material: ningún punto de la salida queda fuera del Bloqueo por más de un vóxel.",
+          "metrica": "desviacion.salida_a_entrada.fuera.max",
+          "op": "<=",
+          "valor_de": "voxel",
+          "factor": 1
+        }
+      ]
+    },
+    "union": {
+      "titulo": "Unión de componentes",
+      "descripcion": "La «Unión» de R: funde en una sola estructura remallada por vóxel las piezas cerradas de Componentes (una o varias en el mismo .stl, solapadas). Límite: desde un .stl no se conserva el borde palatino de la placa (R lo protege con una marca en la malla que el STL no lleva); aquí todo se remalla.",
+      "origen_r": "finishing.unify",
+      "accion_r": "union",
+      "entrada": {
+        "formato": "stl",
+        "requiere_cerrada": true
+      },
+      "salida": {
+        "archivo": "salida.stl",
+        "capa_r_sugerida": "estructura"
+      },
+      "parametros": {
+        "unionVoxel": {
+          "tipo": "numero",
+          "min": 0.04,
+          "max": 0.5,
+          "defecto": 0.2,
+          "unidad": "mm",
+          "descripcion": "Vóxel de la unión (rango de «unionVoxel» en R)."
+        }
+      },
+      "limite_s": 35,
+      "criterios": [
+        {
+          "id": "cerrada",
+          "descripcion": "La salida es una malla cerrada.",
+          "metrica": "salida.closed",
+          "op": "==",
+          "valor": true
+        },
+        {
+          "id": "una_pieza",
+          "descripcion": "La estructura queda en una sola pieza conectada.",
+          "metrica": "motor_r.union.connectedComponents",
+          "op": "==",
+          "valor": 1
+        },
+        {
+          "id": "no_pierde_material",
+          "descripcion": "Ningún punto de las piezas queda fuera de la estructura por más de un vóxel.",
+          "metrica": "desviacion.entrada_a_salida.fuera.max",
+          "op": "<=",
+          "valor_de": "unionVoxel",
+          "factor": 1
+        },
+        {
+          "id": "no_crece",
+          "descripcion": "El 95 % de la estructura queda a un vóxel o menos de las piezas.",
+          "metrica": "desviacion.salida_a_entrada.p95",
+          "op": "<=",
+          "valor_de": "unionVoxel",
+          "factor": 1
+        }
+      ]
+    }
+  }
+}

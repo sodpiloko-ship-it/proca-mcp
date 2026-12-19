@@ -1,0 +1,284 @@
+{
+  "_doc": "Mapa único de PROCA Connect. El panel, la bandeja, el instalador y las herramientas MCP se generan de aquí: añadir un módulo es añadir una entrada, sin tocar código. Contrato de un módulo web: un programa que recibe un puerto y sirve en 127.0.0.1. Campos en README.md.",
+  "version": "0.4.0",
+  "puerto": 48831,
+  "hub": "proca-mcp/hub.mjs",
+  "areas": [
+    {
+      "id": "montaje",
+      "nombre": "Articulador",
+      "resumen": "Montaje del caso, movimiento con dos cóndilos y articulador impreso."
+    },
+    {
+      "id": "fija",
+      "nombre": "Fija",
+      "resumen": "Coronas y puentes."
+    },
+    {
+      "id": "ppr",
+      "nombre": "Removible",
+      "resumen": "Estructuras de prótesis parcial removible."
+    },
+    {
+      "id": "guias",
+      "nombre": "Guías quirúrgicas",
+      "resumen": "Guías apoyadas en dientes sobre escaneo y CBCT."
+    },
+    {
+      "id": "guardas",
+      "nombre": "Guardas oclusales",
+      "resumen": "Férulas y guardas sobre el montaje del articulador."
+    },
+    {
+      "id": "implantes",
+      "nombre": "Implantes",
+      "resumen": "Pilares, barras y estructuras sobre implantes."
+    }
+  ],
+  "modulos": [
+    {
+      "id": "articulador",
+      "area": "montaje",
+      "nombre": "Articulador semiajustable",
+      "resumen": "Monta los escaneos, mide cada cóndilo con registros de mordida o CBCT y lleva esos cóndilos a un articulador impreso en 3D.",
+      "estado": "activo",
+      "tipo": "web",
+      "origen": "articulador-doble-bisagra",
+      "comando": [
+        "{python}",
+        "servidor.py",
+        "{puerto}"
+      ],
+      "salud": "/",
+      "abrir": "/",
+      "requiere": {
+        "python": [
+          "flask",
+          "numpy",
+          "trimesh",
+          "manifold3d",
+          "scipy",
+          "skimage"
+        ],
+        "node": 22,
+        "archivos": [
+          "servidor.py",
+          "app/index.html",
+          "impreso.py",
+          "impreso_mini.py",
+          "guia.py",
+          "mcp_articulador.py"
+        ]
+      },
+      "datos": "casos",
+      "mcp": {
+        "servidor": "articulador",
+        "comando": [
+          "{python}",
+          "mcp_articulador.py"
+        ],
+        "env": {
+          "ARTICULADOR_URL": "{url}"
+        }
+      }
+    },
+    {
+      "id": "articulador-union",
+      "area": "montaje",
+      "nombre": "Unión al articulador 2",
+      "resumen": "Entran dos modelos montados y sale su unión con el articulador 2, lista para imprimir. La línea media la confirma una persona.",
+      "estado": "experimental",
+      "tipo": "web",
+      "origen": "proca-mcp/articulador",
+      "comando": [
+        "{node}",
+        "pagina.mjs",
+        "{puerto}"
+      ],
+      "salud": "/",
+      "abrir": "/",
+      "requiere": {
+        "node": 22,
+        "archivos": [
+          "pagina.mjs"
+        ]
+      },
+      "mcp": {
+        "hub": "articulador_*"
+      }
+    },
+    {
+      "id": "dientes",
+      "area": "fija",
+      "nombre": "Dientes sobre el articulador",
+      "resumen": "Colocar, mover, seccionar y esculpir dientes de la biblioteca sobre el caso montado.",
+      "estado": "pendiente",
+      "base": "articulador",
+      "hoy": "Es la pestaña Dientes del articulador.",
+      "falta": [
+        "Entrada directa desde el panel"
+      ]
+    },
+    {
+      "id": "corona",
+      "area": "fija",
+      "nombre": "Corona y fijo de 3",
+      "resumen": "Malla, margen, diente y entrega, con validación de una persona. Anatomía sintética.",
+      "estado": "experimental",
+      "tipo": "web",
+      "origen": "proca-mcp/corona",
+      "comando": [
+        "{node}",
+        "servidor.mjs",
+        "{puerto}"
+      ],
+      "salud": "/",
+      "abrir": "/",
+      "requiere": {
+        "node": 22,
+        "archivos": [
+          "servidor.mjs",
+          "index.html"
+        ]
+      },
+      "mcp": {
+        "hub": "corona_*"
+      }
+    },
+    {
+      "id": "trazo",
+      "area": "ppr",
+      "nombre": "Trazo",
+      "resumen": "Abre un STL y dibuja los componentes de la estructura.",
+      "estado": "activo",
+      "tipo": "web",
+      "origen": "proca-mcp/blender-trazo",
+      "comando": [
+        "{python}",
+        "trazo_web.py",
+        "--port",
+        "{puerto}"
+      ],
+      "salud": "/",
+      "abrir": "/",
+      "requiere": {
+        "archivos": [
+          "trazo_web.py"
+        ]
+      },
+      "mcp": {
+        "hub": "trazo_*"
+      }
+    },
+    {
+      "id": "trazo-blender",
+      "area": "ppr",
+      "nombre": "Trazo en Blender",
+      "resumen": "Abre Blender con el complemento de dibujo y su puente local.",
+      "estado": "activo",
+      "tipo": "programa",
+      "origen": "proca-mcp/blender-trazo",
+      "comando": [
+        "{blender}",
+        "--python",
+        "proca_trazo.py"
+      ],
+      "env": {
+        "PROCA_PUENTE": "1"
+      },
+      "requiere": {
+        "blender": true,
+        "archivos": [
+          "proca_trazo.py"
+        ]
+      },
+      "mcp": {
+        "hub": "trazo_*"
+      }
+    },
+    {
+      "id": "r",
+      "area": "ppr",
+      "nombre": "Motor de removible",
+      "resumen": "Genera las mallas a partir del trazo, desde el asistente.",
+      "estado": "pendiente",
+      "hoy": "El asistente genera con removible_generar. No tiene página propia: se traza en Trazo.",
+      "falta": [
+        "Pasar el trazo de la página de líneas a componentes sin intervención"
+      ],
+      "mcp": {
+        "hub": "removible_*"
+      }
+    },
+    {
+      "id": "guia",
+      "area": "guias",
+      "nombre": "Guía quirúrgica",
+      "resumen": "Guía apoyada en dientes para un implante.",
+      "estado": "pendiente",
+      "base": "articulador",
+      "hoy": "Pestaña Guía dentro del articulador: un implante con apoyo en dientes, requiere CBCT. Simulación: nunca se imprimió ni se validó en clínica.",
+      "falta": [
+        "Probar con un caso real y medir el ajuste"
+      ]
+    },
+    {
+      "id": "guarda",
+      "area": "guardas",
+      "nombre": "Guarda oclusal",
+      "resumen": "Guarda superior tipo Michigan desde el caso del articulador: el sistema propone y verifica en céntrica y excursiones; una persona valida antes de generar.",
+      "estado": "experimental",
+      "tipo": "web",
+      "origen": "proca-mcp/guarda",
+      "base": "articulador",
+      "comando": [
+        "{node}",
+        "servidor.mjs",
+        "{puerto}"
+      ],
+      "salud": "/",
+      "abrir": "/",
+      "requiere": {
+        "node": 22,
+        "archivos": [
+          "servidor.mjs",
+          "motor.mjs",
+          "index.html",
+          "app.js"
+        ]
+      },
+      "mcp": {
+        "hub": "guarda_*"
+      },
+      "hoy": "Arcada superior: contorno, intaglio sin retenciones, mesa curva, apertura en la bisagra, rampas canina y anterior; verificada con el motor del articulador; cóndilos desde el CBCT; contorno a mano con Trazo. Usa el motor de articulador-doble-bisagra.",
+      "falta": [
+        "Arcada inferior",
+        "Acabado de paredes y rampas (hoy por reglas, paredes verticales)",
+        "Validar con una impresión y un caso real"
+      ]
+    },
+    {
+      "id": "implantes",
+      "area": "implantes",
+      "nombre": "Implantes",
+      "resumen": "Pilares personalizados, barras y estructuras.",
+      "estado": "pendiente",
+      "hoy": "Sin herramientas todavía.",
+      "falta": [
+        "Definir qué entra primero",
+        "Biblioteca de conexiones con licencia clara"
+      ],
+      "mcp": {
+        "hub": "i_* (por rehacer)"
+      }
+    },
+    {
+      "id": "fresado",
+      "area": "fija",
+      "nombre": "Fresado",
+      "resumen": "CAM propio en simulación.",
+      "estado": "retirado",
+      "hoy": "Retirado del panel. El código no está validado en máquina."
+    }
+  ]
+}

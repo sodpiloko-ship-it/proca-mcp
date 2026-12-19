@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PROCA · Guarda oclusal</title>
+<style>
+:root{--bg:#ece7dd;--ink:#1d2430;--ink2:#566070;--linea:#d9d2c4;--tarjeta:rgba(252,250,245,.95);--teal:#0f8f7e;--ambar:#d98a0b;--rojo:#d23a2f;--ok:#2f8f4e;--violeta:#7a5ea8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+#lienzo{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+.marca{position:fixed;top:0;left:0;right:0;display:flex;gap:12px;align-items:center;padding:12px 22px;pointer-events:none;z-index:3}
+.marca b{font-weight:700}
+.sello{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--linea);padding:2px 8px;border-radius:999px;background:rgba(252,250,245,.7)}
+#panel{position:fixed;left:18px;top:52px;width:410px;max-height:calc(100vh - 70px);overflow:auto;background:var(--tarjeta);border:1px solid var(--linea);border-radius:14px;padding:14px 16px;z-index:4;box-shadow:0 6px 24px rgba(29,36,48,.08)}
+#mov{position:fixed;right:18px;bottom:18px;width:340px;background:var(--tarjeta);border:1px solid var(--linea);border-radius:14px;padding:12px 14px;z-index:4}
+h2{font-size:15px;margin:14px 0 6px}
+h2:first-child{margin-top:0}
+.fila{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:4px 0}
+.fila label{flex:1;color:var(--ink2)}
+.fila input[type=number]{width:78px;padding:3px 6px;border:1px solid var(--linea);border-radius:6px;font:inherit}
+button{font:inherit;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
+button.prim{background:var(--ink);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+ul{margin:4px 0;padding-left:18px}
+li{margin:2px 0}
+.ok{color:var(--ok)}.mal{color:var(--rojo)}.rev{color:#8a5a00}
+.chico{font-size:12px;color:var(--ink2)}
+.huella{font-family:Consolas,monospace;font-size:12px;background:#fff;border:1px solid var(--linea);padding:1px 6px;border-radius:6px}
+#aviso{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:6px 14px;border-radius:999px;font-size:13px;z-index:6;display:none}
+.leyenda span{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:middle}
+input[type=range]{width:100%}
+img.cbct{width:100%;border-radius:8px;border:1px solid var(--linea);margin-top:6px}
+</style>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js","three/addons/":"/vendor/"}}</script>
+<style data-tema-proca>
+/* tema-proca:inicio */
+/* PROCA MCP · Copyright (C) 2026 PROCA · https://procaed.com · SPDX-License-Identifier: AGPL-3.0-only */
+/* Tema PROCA Connect: los colores y formas del articulador (articulador-doble-bisagra/app/estilo.css).
+   Todos los módulos usan estas variables; lo propio de cada página va después, sin colores sueltos. */
+:root{
+  --pm-lote:'PM-fcacc38eddcc';
+  --tinta:#162337;--suave:#516177;--linea:#dce2e9;--marca:#112841;
+  --acento:#1556bf;--acento-fuerte:#163967;--acento-suave:#dbeaff;--acento-borde:#82adeb;--sobre:#e4eefc;
+  --panel:#fcfdfffa;--barra:#fafbfb;--fondo:#e6e9eb;--visor:radial-gradient(ellipse at 42% 36%,#f9fbfd,#d2dae3);
+  --sombra:0 6px 25px #10233d1a,0 1px 3px #10233d0e;--r:8px;--r-panel:15px;
+  --mal:#a3222d;--bien:#24664a;--der:#b04a12;--izq:#235a9e;--terminacion:#d6308f;
+  color-scheme:light;
+}
+body{font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--tinta);background:var(--fondo)}
+.proca-marca{font:900 21px/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:.09em;color:var(--marca)}
+.proca-panel{background:var(--panel);border:1px solid #fff;border-radius:var(--r-panel);box-shadow:var(--sombra)}
+button,select{font-family:inherit;color:var(--tinta);background:#fff;border:1px solid var(--linea);border-radius:var(--r);cursor:pointer}
+button:hover,select:hover{background:var(--sobre)}
+button.active,button[aria-pressed=true]{background:var(--acento-suave);color:var(--acento);border-color:var(--acento-borde)}
+button.principal,button.primary{background:var(--acento);border-color:var(--acento);color:#fff}
+button.principal:hover,button.primary:hover{background:var(--acento-fuerte);border-color:var(--acento-fuerte)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+/* PROCA MCP · Copyright (C) 2026 PROCA · https://procaed.com · SPDX-License-Identifier: AGPL-3.0-only */
+:root{--bg:#e6e9eb;--ink:#162337;--ink2:#516177;--tarjeta:#fcfdfffa;--teal:#1556bf;--rojo:#a3222d;--ok:#24664a}
+body{overflow:hidden}
+.marca b{font-weight:900;letter-spacing:.09em;color:var(--marca)}
+.sello{background:var(--panel)}
+#panel,#mov{background:var(--panel);border:1px solid #fff;border-radius:var(--r-panel);box-shadow:var(--sombra)}
+button{border:1px solid var(--linea);border-radius:var(--r)}
+button.prim,button.prim:hover{background:var(--acento);border-color:var(--acento);color:#fff}
+/* tema-proca:fin */
+</style>
+</head>
+<body>
+<canvas id="lienzo" aria-label="Escaneos y guarda"></canvas>
+<header class="marca"><span><b>PROCA</b> · Guarda oclusal</span><span class="sello">propuesta del sistema · sin validar en clínica</span></header>
+<aside id="panel"><p class="chico">Cargando el caso…</p></aside>
+<section id="mov">
+  <div class="fila"><label for="exc">Movimiento</label>
+    <select id="exc"><option value="centrica">Céntrica</option><option value="protrusiva">Protrusiva</option><option value="lateral_d">Lateralidad derecha</option><option value="lateral_i">Lateralidad izquierda</option></select></div>
+  <div class="fila"><label for="s">Recorrido condilar <b id="sv">0</b> mm</label></div>
+  <input id="s" type="range" min="0" max="4" step="0.5" value="0">
+  <div class="fila"><label><input type="checkbox" id="verG" checked> Guarda</label><label><input type="checkbox" id="verS" checked> Superior</label><label><input type="checkbox" id="verI" checked> Inferior</label></div>
+  <p class="chico leyenda">Arrastra los puntos <span style="background:#d98a0b"></span>del contorno sobre la vista; al soltar, el sistema recalcula y vuelve a verificar.</p>
+</section>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

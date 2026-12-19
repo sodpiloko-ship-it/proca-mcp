@@ -1,0 +1,10 @@
+{
+  "_nota": "Criterios del equipo, sin validación clínica. Los usan los verificadores. Sólo una persona los cambia.",
+  "guia-quirurgica": {
+    "pared_hueso_mm": { "valor": 1.0, "origen": "regla del articulador (app/js/guia.js, MINIMO) y caso 469" },
+    "apice_hueso_mm": { "valor": 0.3, "origen": "caso 469 (plan3.py)" },
+    "entre_implantes_mm": { "valor": 3.0, "origen": "caso 469 (plan3.py)" },
+    "conducto_mm": { "valor": 2.0, "origen": "regla del articulador (app/js/guia.js, MINIMO)" },
+    "radio_conducto_mm": { "valor": 1.6, "origen": "caso 469: radio supuesto del conducto alrededor de la línea marcada" }
+  }
+}

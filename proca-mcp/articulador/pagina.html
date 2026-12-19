@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>PROCA · Articulador 2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --tinta: #1d2430; --suave: #5b6576; --linea: #d9dee6; --rojo: #d62828; --azul: #1f6fd1; --fondo: #f5f7fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, "Segoe UI", sans-serif; color: var(--tinta); display: grid; grid-template-columns: 360px 1fr; height: 100vh; }
+  aside { background: var(--fondo); border-right: 1px solid var(--linea); padding: 16px; overflow-y: auto; }
+  h1 { font-size: 17px; margin: 0 0 2px; } .sub { color: var(--suave); margin: 0 0 14px; font-size: 13px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--suave); margin: 18px 0 8px; }
+  .zona { border: 1.5px dashed var(--linea); border-radius: 8px; padding: 10px; margin-bottom: 8px; background: #fff; }
+  .zona.lista { border-style: solid; border-color: #8fc79a; } .zona.encima { border-color: var(--azul); }
+  .zona b { display: block; font-size: 13px; } .zona small { color: var(--suave); word-break: break-all; }
+  .zona input { width: 100%; margin-top: 6px; font: inherit; font-size: 12px; padding: 4px 6px; border: 1px solid var(--linea); border-radius: 5px; }
+  label.campo { display: block; font-size: 13px; margin: 8px 0 4px; } label.campo input { width: 100%; font: inherit; padding: 5px 7px; border: 1px solid var(--linea); border-radius: 5px; }
+  button { font: inherit; border: 1px solid var(--linea); background: #fff; border-radius: 6px; padding: 7px 10px; cursor: pointer; }
+  button.principal { background: var(--tinta); color: #fff; border-color: var(--tinta); width: 100%; padding: 9px; font-weight: 600; }
+  button.peligro { background: var(--rojo); border-color: var(--rojo); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .fila { display: flex; gap: 6px; margin: 6px 0; } .fila button { flex: 1; }
+  .nota { font-size: 12.5px; color: var(--suave); } .aviso { background: #fff4e5; border: 1px solid #f3c98b; border-radius: 6px; padding: 7px 9px; font-size: 12.5px; margin: 6px 0; }
+  .ok { background: #eaf7ec; border: 1px solid #9fd3a8; border-radius: 6px; padding: 8px 10px; font-size: 13px; }
+  .err { background: #fdecec; border: 1px solid #f2a7a7; border-radius: 6px; padding: 8px 10px; font-size: 13px; }
+  progress { width: 100%; height: 10px; } img.prop { width: 100%; border: 1px solid var(--linea); border-radius: 6px; margin-top: 6px; cursor: zoom-in; }
+  main { position: relative; } #lienzo { width: 100%; height: 100%; display: block; background: #fff; }
+  .hud { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; } .hud button { padding: 5px 9px; font-size: 12.5px; }
+  .hud button.activo { background: var(--azul); color: #fff; border-color: var(--azul); }
+  .leyenda { position: absolute; bottom: 10px; left: 10px; font-size: 12px; color: var(--suave); background: rgba(255,255,255,.85); padding: 5px 8px; border-radius: 6px; }
+  a.descarga { display: block; margin: 4px 0; }
+  ol.pasos { padding-left: 18px; margin: 6px 0; color: var(--suave); font-size: 12.5px; }
+</style>
+<script type="importmap">{ "imports": { "three": "/vendor/three.module.min.js", "three/addons/": "/vendor/jsm/" } }</script>
+<style data-tema-proca>
+/* tema-proca:inicio */
+/* PROCA MCP · Copyright (C) 2026 PROCA · https://procaed.com · SPDX-License-Identifier: AGPL-3.0-only */
+/* Tema PROCA Connect: los colores y formas del articulador (articulador-doble-bisagra/app/estilo.css).
+   Todos los módulos usan estas variables; lo propio de cada página va después, sin colores sueltos. */
+:root{
+  --pm-lote:'PM-fcacc38eddcc';
+  --tinta:#162337;--suave:#516177;--linea:#dce2e9;--marca:#112841;
+  --acento:#1556bf;--acento-fuerte:#163967;--acento-suave:#dbeaff;--acento-borde:#82adeb;--sobre:#e4eefc;
+  --panel:#fcfdfffa;--barra:#fafbfb;--fondo:#e6e9eb;--visor:radial-gradient(ellipse at 42% 36%,#f9fbfd,#d2dae3);
+  --sombra:0 6px 25px #10233d1a,0 1px 3px #10233d0e;--r:8px;--r-panel:15px;
+  --mal:#a3222d;--bien:#24664a;--der:#b04a12;--izq:#235a9e;--terminacion:#d6308f;
+  color-scheme:light;
+}
+body{font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--tinta);background:var(--fondo)}
+.proca-marca{font:900 21px/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:.09em;color:var(--marca)}
+.proca-panel{background:var(--panel);border:1px solid #fff;border-radius:var(--r-panel);box-shadow:var(--sombra)}
+button,select{font-family:inherit;color:var(--tinta);background:#fff;border:1px solid var(--linea);border-radius:var(--r);cursor:pointer}
+button:hover,select:hover{background:var(--sobre)}
+button.active,button[aria-pressed=true]{background:var(--acento-suave);color:var(--acento);border-color:var(--acento-borde)}
+button.principal,button.primary{background:var(--acento);border-color:var(--acento);color:#fff}
+button.principal:hover,button.primary:hover{background:var(--acento-fuerte);border-color:var(--acento-fuerte)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+/* PROCA MCP · Copyright (C) 2026 PROCA · https://procaed.com · SPDX-License-Identifier: AGPL-3.0-only */
+:root{--azul:#235a9e;--rojo:#a3222d;--fondo:#fafbfb}
+body{background:var(--fondo)}
+h1{color:var(--marca)}
+#lienzo{background:var(--visor)}
+.zona{border-radius:var(--r)}
+.hud button{background:var(--panel);border-color:#fff;box-shadow:var(--sombra)}
+.hud button.activo,.hud button.activo:hover{background:var(--acento-fuerte);border-color:var(--acento-fuerte);color:#fff}
+button.peligro,button.peligro:hover{background:var(--mal);border-color:var(--mal);color:#fff}
+/* tema-proca:fin */
+</style>
+</head>
+<body>
+<aside>
+  <h1>Articulador 2 · PROCA D</h1>
+  <p class="sub">Entran dos mallas montadas; sale sólo la unión del articulador a los modelos.</p>
+  <ol class="pasos"><li>Sube o indica las dos mallas.</li><li>Revisa la línea media propuesta y corrígela.</li><li>Genera: el clic confirma la línea media.</li></ol>
+
+  <h2>1 · Mallas</h2>
+  <div class="zona" id="z-superior"><b>Superior</b><small>Arrastra aquí el STL o pega su ruta</small><input placeholder="C:\ruta\Upper.stl" data-jaw="superior"></div>
+  <div class="zona" id="z-inferior"><b>Inferior</b><small>Arrastra aquí el STL o pega su ruta</small><input placeholder="C:\ruta\Lower.stl" data-jaw="inferior"></div>
+  <label class="campo">Nombre del caso<input id="nombre" placeholder="p. ej. caso-01"></label>
+  <button class="principal" id="b-proponer" disabled>Proponer línea media</button>
+
+  <h2>2 · Línea media</h2>
+  <div id="linea" class="nota">Aún no hay propuesta.</div>
+  <p class="nota">En la vista oclusal inferior, la izquierda del paciente queda a la izquierda de la pantalla.</p>
+  <div class="fila"><button id="b-izq" disabled title="Al contacto siguiente hacia la izquierda del paciente">← 1 diente IZQ pac.</button><button id="b-der" disabled title="Al contacto siguiente hacia la derecha del paciente">1 diente DER pac. →</button></div>
+  <div class="fila"><button id="b-mm-izq" disabled>← 0.5 mm IZQ</button><button id="b-mm-der" disabled>0.5 mm DER →</button></div>
+  <div class="fila"><button id="b-marcar" disabled>Marcar punto anterior (clic)</button><button id="b-marcar-post" disabled>Marcar punto posterior (clic)</button></div>
+  <div id="avisos"></div>
+  <img class="prop" id="img-prop" hidden alt="Acercamiento de incisivos con la línea media">
+
+  <h2>3 · Generar</h2>
+  <label class="campo"><input type="checkbox" id="travesano" style="width:auto"> Travesaño entre topes</label>
+  <button class="principal peligro" id="b-generar" disabled>Confirmo la línea media · Generar</button>
+  <div id="progreso" hidden><progress id="barra" max="100" value="0"></progress><div class="nota" id="etapa"></div></div>
+  <div id="resultado"></div>
+</aside>
+<main>
+  <canvas id="lienzo"></canvas>
+  <div class="hud">
+    <button data-vista="oclusal" class="activo">Oclusal inferior</button><button data-vista="frontal">Frontal</button><button data-vista="posterior">Posterior</button>
+    <button id="t-sup">Ocultar superior</button>
+  </div>
+  <div class="leyenda" id="leyenda">Arrastra para girar · rueda para acercar · clic derecho para desplazar</div>
+</main>
+<script type="module">
+import * as THREE from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { STLLoader } from 'three/addons/loaders/STLLoader.js'
+
+const $ = (id) => document.getElementById(id)
+const estado = { superior: null, inferior: null, prop: null, sello: String(Date.now()), marcando: false, resultado: false }
+
+// ---- Visor ----
+const lienzo = $('lienzo')
+const renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true })
+renderer.setPixelRatio(devicePixelRatio)
+const escena = new THREE.Scene(); escena.background = new THREE.Color(0xe6e9eb)
+const camara = new THREE.PerspectiveCamera(35, 1, 0.5, 4000)
+const control = new OrbitControls(camara, lienzo)
+escena.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 1.6))
+const luz = new THREE.DirectionalLight(0xffffff, 1.4); escena.add(luz)
+const grupo = { superior: null, inferior: null, guias: new THREE.Group() }; escena.add(grupo.guias)
+function tam() { const r = lienzo.parentElement.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camara.aspect = r.width / r.height; camara.updateProjectionMatrix() }
+addEventListener('resize', tam); tam()
+;(function animar() { requestAnimationFrame(animar); luz.position.copy(camara.position); control.update(); renderer.render(escena, camara) })()
+
+const cargador = new STLLoader()
+async function cargarMalla(cual, ruta, color) {
+  const buf = await (await fetch(`/api/archivo?ruta=${encodeURIComponent(ruta)}`)).arrayBuffer()
+  const geo = cargador.parse(buf); geo.computeVertexNormals()
+  const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.7, metalness: 0.02, side: THREE.DoubleSide })
+  if (grupo[cual]) { escena.remove(grupo[cual]); grupo[cual].geometry.dispose() }
+  grupo[cual] = new THREE.Mesh(geo, mat); escena.add(grupo[cual])
+}
+const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2])
+function encuadrar(vista = 'oclusal') {
+  const p = estado.prop; if (!p) return
+  const up = v3(p.vertical).normalize(), ant = v3(p.lineaMedia.anterior), post = v3(p.lineaMedia.posterior)
+  const dirAnt = ant.clone().sub(post).normalize(), centro = ant.clone().add(post).multiplyScalar(0.5)
+  if (grupo.superior) { grupo.superior.visible = vista !== 'oclusal'; $('t-sup').textContent = grupo.superior.visible ? 'Ocultar superior' : 'Mostrar superior' }
+  const caja = new THREE.Box3(); for (const k of ['superior', 'inferior']) if (grupo[k]?.visible) caja.expandByObject(grupo[k])
+  const radio = caja.isEmpty() ? 60 : caja.getSize(new THREE.Vector3()).length() * 0.75
+  let desde, arriba = up.clone()
+  if (vista === 'oclusal') { desde = up.clone(); arriba = dirAnt.clone() }
+  else if (vista === 'frontal') desde = dirAnt.clone().add(up.clone().multiplyScalar(0.15))
+  else desde = dirAnt.clone().negate().add(up.clone().multiplyScalar(0.6))
+  camara.up.copy(arriba); camara.position.copy(centro).add(desde.normalize().multiplyScalar(radio * 1.6)); control.target.copy(centro); camara.lookAt(centro)
+  document.querySelectorAll('[data-vista]').forEach((b) => b.classList.toggle('activo', b.dataset.vista === vista))
+}
+document.querySelectorAll('[data-vista]').forEach((b) => b.onclick = () => encuadrar(b.dataset.vista))
+$('t-sup').onclick = () => { if (!grupo.superior) return; grupo.superior.visible = !grupo.superior.visible; $('t-sup').textContent = grupo.superior.visible ? 'Ocultar superior' : 'Mostrar superior' }
+
+function dibujarGuias() {
+  grupo.guias.clear(); const p = estado.prop; if (!p) return
+  const up = v3(p.vertical).normalize(), ant = v3(p.lineaMedia.anterior), post = v3(p.lineaMedia.posterior), izq = v3(p.izquierdaPaciente).normalize()
+  const ext = ant.clone().sub(post), alto = up.clone().multiplyScalar(9)
+  const linea = new THREE.BufferGeometry().setFromPoints([ant.clone().add(ext.clone().multiplyScalar(0.25)).add(alto), post.clone().sub(ext.clone().multiplyScalar(0.1)).add(alto)])
+  grupo.guias.add(new THREE.Line(linea, new THREE.LineBasicMaterial({ color: 0xd62828, depthTest: false })))
+  const bola = (pos, color, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), new THREE.MeshBasicMaterial({ color, depthTest: false })); m.position.copy(pos); m.renderOrder = 2; grupo.guias.add(m) }
+  bola(ant.clone().add(alto), 0xd62828, 0.7)
+  for (const c of p.contactosIncisales || []) if (c.mm !== 0) bola(ant.clone().add(izq.clone().multiplyScalar(c.mm)).add(alto), 0x1f6fd1, 0.45)
+}
+
+// ---- Mallas: arrastrar o pegar ruta ----
+function marcarZona(cual, ruta) {
+  estado[cual] = ruta; estado.salida = undefined; estado.prop = null; const z = $(`z-${cual}`); z.classList.add('lista'); z.querySelector('small').textContent = ruta
+  $('b-proponer').disabled = !(estado.superior && estado.inferior)
+  if (!$('nombre').value && cual === 'inferior') $('nombre').value = (ruta.split(/[\\/]/).pop() || '').replace(/\.stl$/i, '').replace(/^Unsectioned_?(Lower|Upper)Jaw/i, '')
+}
+for (const cual of ['superior', 'inferior']) {
+  const z = $(`z-${cual}`)
+  z.ondragover = (e) => { e.preventDefault(); z.classList.add('encima') }
+  z.ondragleave = () => z.classList.remove('encima')
+  z.ondrop = async (e) => {
+    e.preventDefault(); z.classList.remove('encima')
+    const f = e.dataTransfer.files[0]; if (!f) return
+    z.querySelector('small').textContent = `Subiendo ${f.name}…`
+    const r = await fetch(`/api/subir?nombre=${encodeURIComponent(f.name)}&sello=${estado.sello}`, { method: 'POST', body: f }).then((r) => r.json())
+    if (r.error) return mostrarError(r.error)
+    marcarZona(cual, r.ruta)
+  }
+  z.querySelector('input').onchange = async (e) => {
+    const r = await post('/api/ruta', { ruta: e.target.value.trim() }); if (r.error) return mostrarError(r.error)
+    marcarZona(cual, r.ruta)
+  }
+}
+
+async function post(url, cuerpo) { return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) }).then((r) => r.json()) }
+function mostrarError(msg) { $('avisos').innerHTML = `<div class="err">${msg.replace(/</g, '&lt;')}</div>` }
+function ocupado(si) { for (const id of ['b-proponer', 'b-izq', 'b-der', 'b-mm-izq', 'b-mm-der', 'b-marcar', 'b-marcar-post', 'b-generar']) $(id).disabled = si || (id !== 'b-proponer' && !estado.prop) || (id === 'b-proponer' && !(estado.superior && estado.inferior)) }
+
+// ---- Proponer / corregir ----
+async function proponer(extra = {}) {
+  ocupado(true); $('linea').textContent = 'Calculando…'
+  const r = await post('/api/proponer', { superior: estado.superior, inferior: estado.inferior, nombre: $('nombre').value.trim() || undefined, salida: estado.salida, ...extra })
+  if (r.error) { ocupado(false); $('linea').textContent = 'Sin propuesta.'; return mostrarError(r.error) }
+  const primera = !estado.prop; estado.prop = r; estado.salida = r.salida
+  if (primera) { await cargarMalla('inferior', estado.inferior, 0x9fbde0); await cargarMalla('superior', estado.superior, 0xdcbc98) }
+  dibujarGuias(); if (primera) encuadrar('oclusal')
+  const izq = (r.contactosIncisales || []).filter((c) => c.mm > 0).map((c) => c.mm)
+  const der = (r.contactosIncisales || []).filter((c) => c.mm < 0).map((c) => -c.mm)
+  $('linea').innerHTML = `<b>Punto anterior:</b> ${r.lineaMedia.fuente}.<br><span class="nota">Contactos detectados: ${der.length ? der.map((m) => m.toFixed(1)).join(', ') + ' mm a la derecha' : 'ninguno a la derecha'} · ${izq.length ? izq.map((m) => m.toFixed(1)).join(', ') + ' mm a la izquierda' : 'ninguno a la izquierda'} del paciente.</span>`
+  $('avisos').innerHTML = (r.advertencias || []).map((a) => `<div class="aviso">${a}</div>`).join('')
+  const img = (r.imagenes || []).find((f) => /incisivos/.test(f))
+  if (img) { $('img-prop').src = `/api/archivo?ruta=${encodeURIComponent(img)}&t=${Date.now()}`; $('img-prop').hidden = false; $('img-prop').onclick = () => open($('img-prop').src) }
+  ocupado(false)
+}
+$('b-proponer').onclick = () => { estado.prop = null; proponer() }
+const fijo = () => ({ anterior: estado.prop.lineaMedia.anterior, posterior: estado.prop.lineaMedia.posterior })
+function saltar(sentido) {
+  const cs = (estado.prop.contactosIncisales || []).map((c) => c.mm).filter((m) => sentido > 0 ? m > 0.3 : m < -0.3).sort((a, b) => Math.abs(a) - Math.abs(b))
+  if (!cs.length) return mostrarError(`No hay contacto detectado hacia la ${sentido > 0 ? 'izquierda' : 'derecha'} del paciente: usa los botones de 0.5 mm o marca con clic.`)
+  proponer({ ...fijo(), desplazarMm: cs[0] })
+}
+$('b-izq').onclick = () => saltar(+1); $('b-der').onclick = () => saltar(-1)
+$('b-mm-izq').onclick = () => proponer({ ...fijo(), desplazarMm: 0.5 }); $('b-mm-der').onclick = () => proponer({ ...fijo(), desplazarMm: -0.5 })
+
+// Marcar el punto anterior (sobre el inferior) o el posterior (sobre cualquier malla visible) con un clic.
+const LEYENDA = 'Arrastra para girar · rueda para acercar · clic derecho para desplazar'
+function modo(cual) {
+  estado.marcando = estado.marcando === cual ? false : cual
+  $('b-marcar').classList.toggle('activo', estado.marcando === 'anterior'); $('b-marcar-post').classList.toggle('activo', estado.marcando === 'posterior')
+  $('leyenda').textContent = estado.marcando === 'anterior' ? 'Clic en el contacto entre los centrales inferiores'
+    : estado.marcando === 'posterior' ? 'Clic en el punto posterior de la línea media (p. ej. rafe palatino o centro del borde posterior)' : LEYENDA
+}
+$('b-marcar').onclick = () => { if (estado.marcando !== 'anterior') encuadrar('oclusal'); modo('anterior') }
+$('b-marcar-post').onclick = () => modo('posterior')
+let abajo = null
+lienzo.addEventListener('pointerdown', (e) => { abajo = [e.clientX, e.clientY] })
+lienzo.addEventListener('pointerup', (e) => {
+  if (!estado.marcando || !abajo || Math.hypot(e.clientX - abajo[0], e.clientY - abajo[1]) > 4) return
+  const objetivos = (estado.marcando === 'anterior' ? [grupo.inferior] : [grupo.inferior, grupo.superior].filter((m) => m?.visible)).filter(Boolean)
+  const r = lienzo.getBoundingClientRect(), ray = new THREE.Raycaster()
+  ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camara)
+  const hit = ray.intersectObjects(objetivos)[0]; if (!hit) return
+  const cual = estado.marcando; modo(false)
+  proponer(cual === 'anterior' ? { anterior: hit.point.toArray(), posterior: estado.prop.lineaMedia.posterior } : { anterior: estado.prop.lineaMedia.anterior, posterior: hit.point.toArray() })
+})
+
+// ---- Generar ----
+$('b-generar').onclick = async () => {
+  const p = estado.prop
+  const r = await post('/api/generar', { superior: estado.superior, inferior: estado.inferior, nombre: $('nombre').value.trim() || undefined, salida: estado.salida,
+    lineaMedia: fijo(), vertical: p.vertical, alturaOclusalMm: p.alturaOclusalMm, travesano: $('travesano').checked })
+  if (r.error) return mostrarError(r.error)
+  ocupado(true); $('progreso').hidden = false; $('resultado').innerHTML = ''
+  const t = setInterval(async () => {
+    const e = await fetch(`/api/estado?id=${r.id}`).then((x) => x.json())
+    $('barra').value = e.pct || 0; $('etapa').textContent = `${e.etapa || ''} · ${e.segundos || 0} s`
+    if (e.estado === 'corriendo') return
+    clearInterval(t); ocupado(false); $('progreso').hidden = true
+    if (e.estado === 'error') return $('resultado').innerHTML = `<div class="err">${e.error}</div>`
+    const g = e.resultado, s = g.resumen, dl = (f, txt) => `<a class="descarga" href="/api/archivo?ruta=${encodeURIComponent(f)}&descargar=1">${txt}</a>`
+    $('resultado').innerHTML = `<div class="ok"><b>Dos piezas verificadas.</b><br>Captura ${s.capturaDirecciones} direcciones · interferencia máx. ${s.interferenciaMaxMm3.toFixed(4)} mm³ · topes ${s.apoyoTopesMm2} mm²` +
+      `${s.retiroEjeMm ? ` · eje retirado ${s.retiroEjeMm} mm` : ''}${s.alivioExportacion ? ` · ${s.alivioExportacion} alivio(s) de 0.25 mm` : ''}<br>Contacto dental en lateralidad: hasta ${s.contactoDentalLateralMaxMm3} mm³.` +
+      `${dl(g.superior, '⬇ ' + g.superior.split(/[\\/]/).pop())}${dl(g.inferior, '⬇ ' + g.inferior.split(/[\\/]/).pop())}${dl(g.reporte, 'Reporte JSON')}</div>` +
+      (g.advertencias || []).map((a) => `<div class="aviso">${a}</div>`).join('')
+    await cargarMalla('inferior', g.inferior, 0xdde3e6); await cargarMalla('superior', g.superior, 0xe7e0d0); grupo.guias.clear(); encuadrar('posterior')
+  }, 2000)
+}
+</script>
+</body>
+</html>

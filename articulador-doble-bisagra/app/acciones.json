@@ -1,0 +1,18 @@
+{
+  "_doc": "Catálogo único de lo que el LLM puede hacer en el articulador. Lo usan el servidor (esquema e instrucciones) y la aplicación (validación). 'aprobar' = la persona decide antes de aplicarse.",
+  "acciones": {
+    "colocar_diente": { "aprobar": true, "desc": "Proponer colocar una pieza del kit de anatomías v2 por fdi. Queda ligada al plano oclusal del caso." },
+    "colocar_arcada": { "aprobar": true, "desc": "Proponer colocar la anatomía completa (14 + 14) ligada al plano oclusal del caso, en rígido y sin escala. arcada: ambas, superior o inferior." },
+    "mover_seccion": { "aprobar": true, "desc": "Proponer mover una sección de una pieza: cúspide o borde, ángulo línea (AMV, ADV, AML, ADL), tercio vestibular de perfil (VC cervical, VM medio, VO incisal u oclusal), cresta, fosa, contacto o tronera. Requiere fdi y seccion (id de piezas[].secciones_disponibles) y al menos uno de m, v, o: valores absolutos en mm (±1.5) hacia mesial, vestibular y oclusal. Va en simetría: la misma sección de la pieza contralateral se mueve igual, salvo simetria: false. Cambia la forma; revisa después los contactos." },
+    "mover_sector": { "aprobar": true, "desc": "Proponer mover en rígido un sector de piezas sobre el plano oclusal. sector: superior, anterior_sup, posterior_sup_d, posterior_sup_i, inferior, anterior_inf, posterior_inf_d o posterior_inf_i. Incrementos: lateral (+ izquierda), anterior, altura (+ hacia la superior), en mm (±3); giro en grados (±10). Los posteriores de un lado llevan en espejo a los del otro, salvo simetria: false." },
+    "asentar_diente": { "aprobar": true, "desc": "Proponer asentado rígido por fdi y modo (diente, margen o antagonista). Requiere margen cerrado para margen. Holgura opcional de 0 a 0.50 mm en pasos de 0.05 para antagonista." },
+    "mover_diente": { "aprobar": true, "desc": "Proponer pose absoluta por fdi. Indica al menos un valor: m, v, o (±5 mm), inclinacion, torque, giro (±30 grados). Va en simetría: la pieza contralateral recibe lo mismo en espejo, salvo simetria: false." },
+    "ajustar":  { "aprobar": true,  "desc": "Proponer un valor para un parámetro del articulador. Requiere param, valor y motivo." },
+    "nota":     { "aprobar": true,  "desc": "Proponer una nota para la bitácora del caso. Requiere texto." },
+    "mover":    { "aprobar": false, "desc": "Colocar la mandíbula: condilo_d y condilo_i (recorrido de cada cóndilo, -1 a 10 mm) y apertura (0 a 45 mm en el incisal). Devuelve contactos." },
+    "analizar": { "aprobar": false, "desc": "Recorrer protrusiva y ambas lateralidades de 1 a 5 mm guiadas por los dientes y devolver contactos, guías e interferencias." },
+    "optimizar":{ "aprobar": false, "desc": "Evaluar la estabilidad de la mordida registrada, buscar una posición más estable y listar posibles excesos. No la activa: la persona decide." },
+    "vista":    { "aprobar": false, "desc": "Cambiar la cámara. Requiere vista." }
+  },
+  "vistas": ["frontal", "derecha", "izquierda", "oclusal_superior", "oclusal_inferior", "perspectiva"]
+}

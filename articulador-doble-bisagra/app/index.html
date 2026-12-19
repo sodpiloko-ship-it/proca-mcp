@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROCA · Fija</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<div id="marca"><strong>PROCA</strong><span id="guardado" role="status"></span></div>
+<nav id="dock">
+<button id="archivos" aria-expanded="false" aria-controls="izq">Capas</button>
+<!-- 2026-12-18: el visor de Codex oculta la cabecera; «Caso» la abre (abrir caso, Anatomía, exportar montaje). -->
+<button id="verCaso" aria-expanded="false" aria-controls="cabecera">Caso</button>
+</nav>
+<header hidden id="cabecera">
+  <h1>Articulador</h1>
+  <select id="casos" aria-label="Caso abierto"></select>
+  <input id="alias" aria-label="Nombre del caso" placeholder="Nombre del caso" maxlength="60">
+  <button id="nuevo">Caso nuevo</button>
+  <button id="demo">Demostración</button>
+  <button id="anatomia" title="El kit de anatomías v2 completo, ligado a su plano oclusal, sin escaneos">Anatomía</button>
+  <span class="crece"></span>
+  <button id="realidad" class="realidad" aria-haspopup="dialog"><span id="realidad-n">0 de 8</span> medidos en el paciente</button>
+  <button id="exportar">Exportar montaje</button>
+
+</header>
+
+<aside hidden id="izq" aria-label="Archivos y capas">
+  <section>
+    <h2>Escaneos en oclusión</h2>
+    <label class="carga" data-arch="superior"><input type="file" accept=".stl,.ply,.obj"><b>Arcada superior</b><span>STL, PLY u OBJ</span></label>
+    <label class="carga" data-arch="inferior"><input type="file" accept=".stl,.ply,.obj"><b>Arcada inferior</b><span>STL, PLY u OBJ</span></label>
+  </section>
+  <section>
+    <h2>Registros de mordida</h2>
+    <p class="ayuda">La arcada inferior escaneada en otra posición. De aquí salen los ángulos reales de cada cóndilo.</p>
+    <label class="carga chica" data-reg="protrusiva"><input type="file" accept=".stl,.ply,.obj"><b>Protrusiva</b><span>Inclinación condílea</span></label>
+    <label class="carga chica" data-reg="lateral_d"><input type="file" accept=".stl,.ply,.obj"><b>Lateralidad derecha</b><span>Bennett izquierdo</span></label>
+    <label class="carga chica" data-reg="lateral_i"><input type="file" accept=".stl,.ply,.obj"><b>Lateralidad izquierda</b><span>Bennett derecho</span></label>
+  </section>
+  <section id="sec-cbct" hidden>
+    <h2>CBCT</h2>
+    <label class="carga" data-cbct="1"><input type="file" webkitdirectory multiple><b>Carpeta DICOM</b><span>También puedes arrastrarla aquí</span></label>
+    <label class="carga chica" data-vol="1"><input type="file" accept=".nrrd,.nii,.gipl,.gz"><b>Un solo archivo</b><span>NRRD, NIfTI o GIPL</span></label>
+  </section>
+  <section>
+    <h2>Capas</h2>
+    <div id="capas"></div>
+    <label class="linea"><input type="checkbox" id="rama"> Mover la rama superior, como en el aparato</label>
+  </section>
+  <button id="pedir-cbct" class="discreto">Añadir CBCT</button>
+</aside>
+
+<main>
+  <div id="visor">
+    <div hidden id="vistas" role="group" aria-label="Vistas">
+      <button data-v="frontal">Frontal</button><button data-v="derecha">Derecha</button><button data-v="izquierda">Izquierda</button><button data-v="oclusal_superior">Oclusal sup.</button><button data-v="oclusal_inferior">Oclusal inf.</button><button data-v="perspectiva">3/4</button>
+    </div>
+    <div id="etiquetas" aria-hidden="true"></div>
+    <div id="vacio"><h2>Carga las dos arcadas para montar el caso</h2><p>Arrastra aquí los escaneos superior e inferior en oclusión. El montaje inicial se calcula solo; después lo afinas con registros de mordida o con el CBCT.</p><button id="demo2" class="principal">Abrir la demostración</button> <button id="anatomia2">Abrir la anatomía completa</button></div>
+    <div id="aviso" role="status" hidden></div>
+    <div id="carga" role="status" hidden><span></span><progress max="1"></progress></div>
+  </div>
+  <div id="cortes" hidden></div>
+  <div id="mando"><button id="movToggle" aria-expanded="false">Movimientos ⌃</button>
+    <div class="cond d"><label for="s-d">Cóndilo derecho <output id="o-d">0.0 mm</output></label><input id="s-d" type="range" min="-1" max="10" step="0.1" value="0"></div>
+    <div class="cond i"><label for="s-i">Cóndilo izquierdo <output id="o-i">0.0 mm</output></label><input id="s-i" type="range" min="-1" max="10" step="0.1" value="0"></div>
+    <div class="cond a"><label for="s-a">Apertura <output id="o-a">0.0 mm</output></label><input id="s-a" type="range" min="0" max="45" step="0.5" value="0"></div>
+    <div class="movs" role="group" aria-label="Movimientos">
+      <button data-m="mip">Mordida</button><button data-m="protrusiva">Protrusiva</button><button data-m="lateral_d">Lateral der.</button><button data-m="lateral_i">Lateral izq.</button><button data-m="apertura">Apertura</button><button data-m="ciclo">Ciclo</button>
+    </div>
+    <p id="lectura" role="status"></p>
+  </div>
+</main>
+
+<aside id="der">
+  <div role="tablist" id="tabs">
+    <button role="tab" data-t="di">Dientes</button><button role="tab" data-t="mg" title="Margen (G)">Margen</button><button role="tab" data-t="art" aria-selected="true">Articulador</button><button role="tab" data-t="cb">CBCT</button><button role="tab" data-t="gu">Guía</button><button role="tab" data-t="ia">Asistente</button>
+  </div>
+  <div id="interno"><button id="contactos" aria-expanded="false">Contactos <span>›</span></button></div>
+  <div class="panel" id="p-art"></div>
+  <div class="panel" id="p-di" hidden></div>
+  <div class="panel" id="p-con" hidden></div>
+  <div class="panel" id="p-cb" hidden></div>
+  <div class="panel" id="p-gu" hidden></div>
+  <div class="panel" id="p-ia" hidden>
+    <div id="chat" aria-live="polite"></div>
+    <form id="f-ia"><textarea id="t-ia" rows="3" placeholder="Describe el caso o pide un análisis" aria-label="Mensaje para el asistente"></textarea>
+      <div class="fila"><select id="motor" aria-label="Motor"></select><span class="crece"></span><button class="principal">Enviar</button></div><p id="e-ia" class="ayuda"></p></form>
+  </div>
+</aside>
+<dialog id="d-real"><form method="dialog"><h2>Qué tan real es este montaje</h2><div id="l-real"></div><div class="fila"><span class="crece"></span><button class="principal">Cerrar</button></div></form></dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

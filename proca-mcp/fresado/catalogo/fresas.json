@@ -1,0 +1,9 @@
+{
+  "_nota": "Fresas de bola. Geometría según las fresas de zirconia de Roland (ZDB-100D R1.0 cuello 16 mm · ZDB-50D R0.5 cuello 10 mm · ZDB-30D R0.3 cuello 8 mm, mango 4 mm). Avances, entrada y rpm con calibrado:false son valores de ARRANQUE para simular: no están medidos en máquina y se calibran con discos de prueba por material.",
+  "fresas": {
+    "bola-2.0": { "nombre": "Bola 2.0 mm (ZDB-100D)", "diametroMm": 2.0, "largoUtilMm": 16, "mangoMm": 4, "rpm": 30000, "avanceMmMin": 1500, "entradaMmMin": 500, "calibrado": false },
+    "bola-1.0": { "nombre": "Bola 1.0 mm (ZDB-50D)", "diametroMm": 1.0, "largoUtilMm": 10, "mangoMm": 4, "rpm": 30000, "avanceMmMin": 1200, "entradaMmMin": 400, "calibrado": false },
+    "bola-0.6": { "nombre": "Bola 0.6 mm (ZDB-30D)", "diametroMm": 0.6, "largoUtilMm": 8, "mangoMm": 4, "rpm": 30000, "avanceMmMin": 800, "entradaMmMin": 300, "calibrado": false }
+  },
+  "juego": { "desbaste": "bola-2.0", "acabado": "bola-1.0", "resto": "bola-0.6" }
+}

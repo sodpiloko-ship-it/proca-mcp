@@ -1,0 +1,31 @@
+{
+  "_nota": "Máquinas. Lo marcado en «sinConfirmar» NO viene de documentación pública de Roland y hay que medirlo en la máquina antes de correr un programa: origen del programa, sentido de giro del eje A, compensación de largo de fresa y altura segura para girar. Fuentes de lo confirmado: manuales DWX-53D/52D (formatos «RML-1, NC code», A ±360°, B ±35°/±30°, husillo 6 000–30 000 rpm, 15 puestos, mango 4 mm, disco con escalón de 98.5 mm y cuerpo de 95 mm) y el NC Code Reference Manual de DGSHAPE (sin palabra para B y sin control de punta de herramienta).",
+  "maquinas": {
+    "roland-dwx-53d": {
+      "nombre": "Roland DGSHAPE DWX-53D (seco)",
+      "validado": false,
+      "lenguaje": "nc",
+      "ejeA": { "minGrados": -360, "maxGrados": 360 },
+      "ejeB": { "minGrados": -35, "maxGrados": 35, "soportado": false },
+      "husilloRpm": [6000, 30000],
+      "avanceMaxMmMin": { "xy": 3000, "z": 2700 },
+      "puestos": 15,
+      "puestoPorFresa": { "bola-1.0": 1, "bola-2.0": 2, "bola-0.6": 3 },
+      "cinematica": { "ejeDeA": "X", "sentidoA": 1, "origen": "centro-del-disco", "zGiroSeguroMm": 40 },
+      "sinConfirmar": ["origen del programa respecto al centro del disco", "sentido de giro de A", "compensación de largo de fresa", "altura segura para girar A", "palabra y sentido del eje B", "extensión de archivo que acepta VPanel"]
+    },
+    "roland-dwx-52d": {
+      "nombre": "Roland DGSHAPE DWX-52D (seco)",
+      "validado": false,
+      "lenguaje": "nc",
+      "ejeA": { "minGrados": -360, "maxGrados": 360 },
+      "ejeB": { "minGrados": -30, "maxGrados": 30, "soportado": false },
+      "husilloRpm": [6000, 30000],
+      "avanceMaxMmMin": { "xy": 1800, "z": 1800 },
+      "puestos": 15,
+      "puestoPorFresa": { "bola-1.0": 1, "bola-2.0": 2, "bola-0.6": 3 },
+      "cinematica": { "ejeDeA": "X", "sentidoA": 1, "origen": "centro-del-disco", "zGiroSeguroMm": 40 },
+      "sinConfirmar": ["origen del programa respecto al centro del disco", "sentido de giro de A", "compensación de largo de fresa", "altura segura para girar A", "palabra y sentido del eje B", "extensión de archivo que acepta VPanel"]
+    }
+  }
+}

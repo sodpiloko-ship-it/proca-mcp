@@ -1,0 +1,7 @@
+/* PROCA MCP · Copyright (C) 2026 PROCA · https://procaed.com · SPDX-License-Identifier: AGPL-3.0-only */
+:root{--bien:#24664a;--ojo:#8a5a00;--r:8px}
+body{background:var(--visor) fixed;min-height:100vh}
+header b{font-weight:900;font-size:21px;letter-spacing:.09em;color:var(--marca)}
+h1{color:var(--marca)}
+.tarjeta{background:var(--panel);border:1px solid #fff;border-radius:var(--r-panel);box-shadow:var(--sombra)}
+.quieta{background:none;border:1px dashed var(--linea);box-shadow:none}

@@ -1,0 +1,12 @@
+# Datos de pacientes: nunca al repo
+casos/
+
+# kit de anatomias (pesado; el original esta en el zip de Codex)
+diseno/anatomias-hd/STL/
+
+# Kit v3 (pesado y con licencia por decidir)
+diseno/anatomias-hd-v3/STL/
+
+__pycache__/
+node_modules/
+

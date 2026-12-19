@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "upstreamRevision": "04eb16837cac62e76e46de4f8acb9209acc427a3",
+  "description": "Runtime dependency closure of the canonical PPR engine. Upstream dirty working tree is never a build input.",
+  "baselineSha256": "0bd100e499212dece6be79def15af28806e0e96fed35f588b63d20c16e338595",
+  "files": [
+    {
+      "path": "core/src/mesh/ops/curvature.ts",
+      "upstreamSha256": "b303c61f504ced536d93489736ed4de3ed617c1d3eab5459818583b33fbdfb9d",
+      "snapshotSha256": "b303c61f504ced536d93489736ed4de3ed617c1d3eab5459818583b33fbdfb9d",
+      "adaptation": null
+    },
+    {
+      "path": "core/src/mesh/ops/taubin.ts",
+      "upstreamSha256": "736a8281441c9063cf8e8e9c94061acca5182e244c5dc0b5aa03a492f37a58dc",
+      "snapshotSha256": "736a8281441c9063cf8e8e9c94061acca5182e244c5dc0b5aa03a492f37a58dc",
+      "adaptation": null
+    },
+    {
+      "path": "core/src/mesh/dcm/binaryReader.ts",
+      "upstreamSha256": "0d1f6a0772223bb8de686738648b79b3041ffd93770a7fec5d28ac754b8012f9",
+      "snapshotSha256": "0d1f6a0772223bb8de686738648b79b3041ffd93770a7fec5d28ac754b8012f9",
+      "adaptation": null
+    },
+    {
+      "path": "core/src/mesh/dcm/faceDecoder.ts",
+      "upstreamSha256": "20cf585a7bf9f1965622a20e842f626b1370fc6a08f9d3186242c1d442730c08",
+      "snapshotSha256": "20cf585a7bf9f1965622a20e842f626b1370fc6a08f9d3186242c1d442730c08",
+      "adaptation": null
+    },
+    {
+      "path": "core/src/mesh/dcm/hps.ts",
+      "upstreamSha256": "ee785207f3e40d0929ceb118666ae7bb5ae274e0bcdf5f429574ee2f5cebd97d",
+      "snapshotSha256": "ee785207f3e40d0929ceb118666ae7bb5ae274e0bcdf5f429574ee2f5cebd97d",
+      "adaptation": null
+    },
+    {
+      "path": "core/src/mesh/io.ts",
+      "upstreamSha256": "3e3765a509dd3596f30e7b5f2d6b69f1c249dd60152edae19559004265890ace",
+      "snapshotSha256": "3e3765a509dd3596f30e7b5f2d6b69f1c249dd60152edae19559004265890ace",
+      "adaptation": null
+    },
+    {
+      "path": "core/src/mesh/ops/holes.ts",
+      "upstreamSha256": "07faab4b44bf663ccc858ace905ad18922a8655f21d52a9b4ac8993d09394164",
+      "snapshotSha256": "07faab4b44bf663ccc858ace905ad18922a8655f21d52a9b4ac8993d09394164",
+      "adaptation": null
+    },
+    {
+      "path": "core/src/geometry/manifoldWasm.generated.ts",
+      "upstreamSha256": "280dc575641df7031c09c76a3924215add42ee8b659c791b6687a4a09896f3b7",
+      "snapshotSha256": "280dc575641df7031c09c76a3924215add42ee8b659c791b6687a4a09896f3b7",
+      "adaptation": null
+    },
+    {
+      "path": "core/src/geometry/manifold.ts",
+      "upstreamSha256": "dc494c966bbb90c55d14ef018c14f0fb051b9450ecac52fabd335ebb7c380d62",
+      "snapshotSha256": "dc494c966bbb90c55d14ef018c14f0fb051b9450ecac52fabd335ebb7c380d62",
+      "adaptation": null
+    },
+    {
+      "path": "harness/studio/modulos/cera.ts",
+      "upstreamSha256": "32b8a21bd0b590721d5f70c4c8c881f44382765be4004d46b6cd584bbe00921a",
+      "snapshotSha256": "1a4d6d351c8330c9669922714e46fb7c72fc179bd0bdbceee19a51ecd63623b8",
+      "adaptation": "Import canonical public/ from repository root"
+    },
+    {
+      "path": "harness/studio/modulos/envolvente-bloqueo.ts",
+      "upstreamSha256": "cd284fb7bf200301f27b0595d09318a0d68bf1505ed6c26f7ff91caf42999e95",
+      "snapshotSha256": "cd284fb7bf200301f27b0595d09318a0d68bf1505ed6c26f7ff91caf42999e95",
+      "adaptation": null
+    },
+    {
+      "path": "core/src/mesh/ops/selfIntersectionBvh.ts",
+      "upstreamSha256": "fd72d0d6c424d6e99f2668067b7cc84afb9f526dbd1124c25945c8125dc643c6",
+      "snapshotSha256": "fd72d0d6c424d6e99f2668067b7cc84afb9f526dbd1124c25945c8125dc643c6",
+      "adaptation": null
+    },
+    {
+      "path": "core/src/mesh/ops/meshHealth.ts",
+      "upstreamSha256": "19586cffd62b8f5ac3f6d9fd4f213c156f23ea7243d3d65ce23cbeb915b00dea",
+      "snapshotSha256": "19586cffd62b8f5ac3f6d9fd4f213c156f23ea7243d3d65ce23cbeb915b00dea",
+      "adaptation": null
+    },
+    {
+      "path": "core/src/mesh/ops/remesh.ts",
+      "upstreamSha256": "ac277c98fb3d762c72f75c3335e5f61aa439386e830aac1f98729bde240f9d0e",
+      "snapshotSha256": "ac277c98fb3d762c72f75c3335e5f61aa439386e830aac1f98729bde240f9d0e",
+      "adaptation": null
+    },
+    {
+      "path": "harness/studio/modulos/topologia-rapida.ts",
+      "upstreamSha256": "985e9cb811e08325628d4683f08740272f584575c2fec138ef90b7d1b48163dd",
+      "snapshotSha256": "985e9cb811e08325628d4683f08740272f584575c2fec138ef90b7d1b48163dd",
+      "adaptation": null
+    },
+    {
+      "path": "harness/studio/modulos/remallado.ts",
+      "upstreamSha256": "6dab8259e77998a4dcce39444bd50fa9b29d8bfa90f540b5ed022b2219b279a0",
+      "snapshotSha256": "6dab8259e77998a4dcce39444bd50fa9b29d8bfa90f540b5ed022b2219b279a0",
+      "adaptation": null
+    },
+    {
+      "path": "harness/studio/modulos/union-local.ts",
+      "upstreamSha256": "4efff17d460b2bcb1744056d21a1406045d2848c417a6e182571437b79f808a0",
+      "snapshotSha256": "4efff17d460b2bcb1744056d21a1406045d2848c417a6e182571437b79f808a0",
+      "adaptation": null
+    },
+    {
+      "path": "core/src/geometry/gwn.ts",
+      "upstreamSha256": "f754ade497c7e96d379f2c2ec336b7c8711b3e527e33c2620fc306c260278108",
+      "snapshotSha256": "f754ade497c7e96d379f2c2ec336b7c8711b3e527e33c2620fc306c260278108",
+      "adaptation": null
+    },
+    {
+      "path": "harness/studio/modulos/bloqueo.ts",
+      "upstreamSha256": "3f1dc3cf943a7bc236e3cd4e4a18305ecb75c32eda4d593dc877b6620f8dcd4a",
+      "snapshotSha256": "3f1dc3cf943a7bc236e3cd4e4a18305ecb75c32eda4d593dc877b6620f8dcd4a",
+      "adaptation": null
+    },
+    {
+      "path": "harness/studio/modulos/cueles.ts",
+      "upstreamSha256": "f8145c7e00a0fb9b73633afedbf215231459b658399d41c01e581fe5cdef44bb",
+      "snapshotSha256": "6623134ec11468f6d0f9b04dd839c1f37eed002f013eab17711083d47bc8762a",
+      "adaptation": "Import canonical public/ from repository root"
+    },
+    {
+      "path": "core/src/mesh/ops/normals.ts",
+      "upstreamSha256": "d0b01247b1487a052705516842bd9dab7d89c33a18d4e5d07d986d23691e7bbb",
+      "snapshotSha256": "d0b01247b1487a052705516842bd9dab7d89c33a18d4e5d07d986d23691e7bbb",
+      "adaptation": null
+    },
+    {
+      "path": "core/src/mesh/ops/modelBase.ts",
+      "upstreamSha256": "3770c5fff5b5bda73fd8d6148157506fab9b142cc0e967f842476e01a720c226",
+      "snapshotSha256": "3770c5fff5b5bda73fd8d6148157506fab9b142cc0e967f842476e01a720c226",
+      "adaptation": null
+    },
+    {
+      "path": "harness/studio/modulos/cierre.ts",
+      "upstreamSha256": "22e180b090571f2717bccdd53f8ddad12e4df0669c9dab7759d062e63e442702",
+      "snapshotSha256": "22e180b090571f2717bccdd53f8ddad12e4df0669c9dab7759d062e63e442702",
+      "adaptation": null
+    },
+    {
+      "path": "harness/studio/modulos/ponticos.ts",
+      "upstreamSha256": "9985146b42aef4742fe80326c2e5cd69aa5c07c883a27ab8292896c19f0a2d31",
+      "snapshotSha256": "95aab75b33287794497892c7f5c8ad33c8eccf2a59dcc5d8bc082d53055346fe",
+      "adaptation": "Import canonical public/ from repository root"
+    },
+    {
+      "path": "harness/studio/modulos/union-piezas.ts",
+      "upstreamSha256": "d4e4e23cf0669ef2195a03f5c65a2d6904a6476d4995dfdc7a318523a0ec6eaf",
+      "snapshotSha256": "d4e4e23cf0669ef2195a03f5c65a2d6904a6476d4995dfdc7a318523a0ec6eaf",
+      "adaptation": null
+    },
+    {
+      "path": "core/src/mesh/ops/repairRegion.ts",
+      "upstreamSha256": "f1046b9cc1ee67924612ad7d6910d793ed8a394e9ce0dbb48e435ddb4e31f747",
+      "snapshotSha256": "f1046b9cc1ee67924612ad7d6910d793ed8a394e9ce0dbb48e435ddb4e31f747",
+      "adaptation": null
+    },
+    {
+      "path": "harness/studio/modulos/limpieza.ts",
+      "upstreamSha256": "37eb6b4a2a6c7edde250750837b16373e4971e5590c1d0ff685182a9f85ad2d6",
+      "snapshotSha256": "22ee752eb57743c9c28eb2b10a9a68bde2e26d7fffdc027d1726bfb9d80a6386",
+      "adaptation": "Import canonical public/ from repository root"
+    },
+    {
+      "path": "harness/studio/modulos/orientacion.ts",
+      "upstreamSha256": "5d2e0e6d971c2b46c7a38a05e0d24761593e9faccb4092348f564d82e471fd44",
+      "snapshotSha256": "5d2e0e6d971c2b46c7a38a05e0d24761593e9faccb4092348f564d82e471fd44",
+      "adaptation": null
+    },
+    {
+      "path": "harness/studio/modulos/retenciones.ts",
+      "upstreamSha256": "bd33167fa2379cd0f2d9eeb83f3b74d5f052ea0a618cde3b1761baf01f3ab891",
+      "snapshotSha256": "ff606d88e4f520226c5c111a79c55f245a2269e982d480b6cc104ab46ec493b1",
+      "adaptation": "Import canonical public/ from repository root"
+    },
+    {
+      "path": "harness/studio/modulos/terminacion.ts",
+      "upstreamSha256": "0f0e98c459fefa3dcc17d7e466b865e8fb9f6e9281de9040a8df9ab76f0528dc",
+      "snapshotSha256": "974a6dbf66c0b9a5b3dd6eabe3fa8bc1e9dc500a18353ec6c99e2c3ec27dbf4b",
+      "adaptation": "Import canonical public/ from repository root"
+    },
+    {
+      "path": "harness/studio/modulos/textura.ts",
+      "upstreamSha256": "63c8335866ab14a69359cfb6c43cf61e991feab17bbc02037547f417e506a668",
+      "snapshotSha256": "804ca798529df0d00423259873e0b73dc18bea49bff5ff83ca75e620f49a88a6",
+      "adaptation": "Import canonical public/ from repository root"
+    },
+    {
+      "path": "harness/studio/modulos/proyeccion.ts",
+      "upstreamSha256": "c54858b1ab9442521c92276c803b0e1b13bd8fcdd2283e775030d89b4219e6f1",
+      "snapshotSha256": "224f0b71c044145fe098e2a40f43a1d6e0bdaaae08ca3b7f899ef205b1dfef54",
+      "adaptation": "Import canonical public/ from repository root"
+    },
+    {
+      "path": "harness/studio/worker.ts",
+      "upstreamSha256": "d79ce2f4b05e636c17184943d34fbabefe519628e620294868288d17b4bbb132",
+      "snapshotSha256": "9e798503507bbe58f3e1afdc86810cf9043819ec6b4de8dc4fe97ccc3b95ac6f",
+      "adaptation": "Import canonical public/ from repository root"
+    }
+  ],
+  "packages": {
+    "esbuild": "0.21.5",
+    "three": "0.169.0",
+    "three-mesh-bvh": "0.7.8",
+    "manifold-3d": "3.5.1",
+    "meshoptimizer": "1.1.1",
+    "qrcode-generator": "2.0.4"
+  },
+  "dependencyFiles": [
+    {
+      "path": "three/build/three.cjs",
+      "sha256": "8029cd09ba6d3fc022e1203bbd55629cfe412ad647e5a29ffb2484649a149cf0"
+    },
+    {
+      "path": "three-mesh-bvh/build/index.umd.cjs",
+      "sha256": "204ec7a2107237d083d1b644a54167c09d7954ad2c4a7a58f7bc4ae066136e82"
+    },
+    {
+      "path": "three/examples/jsm/loaders/STLLoader.js",
+      "sha256": "a0a83c88b269c94e25b690fae770d350c4728c81853195186976be7af0f8a3b3"
+    },
+    {
+      "path": "three/examples/jsm/loaders/PLYLoader.js",
+      "sha256": "9361ab8f82e88f827f65f9800b1dc8cceea5f84be81b3815afef502bfe65065f"
+    },
+    {
+      "path": "three/examples/jsm/loaders/OBJLoader.js",
+      "sha256": "d7623bf8959fdbb95302730d5fe1510484b6d16ed975c90f43312ee57546c540"
+    },
+    {
+      "path": "three/examples/jsm/exporters/STLExporter.js",
+      "sha256": "d64440877b68a973c9c2fe6a0474c9c9ab996a12f1fa835fbc4ffa29158f176b"
+    },
+    {
+      "path": "three/examples/jsm/exporters/PLYExporter.js",
+      "sha256": "b1bb48293a57004f8809417b54a4e88def69e3b5ad028ec66202f680e9c40992"
+    },
+    {
+      "path": "three/examples/jsm/exporters/OBJExporter.js",
+      "sha256": "66390a529d3c24246258cd62e255e4b3910624d9ccdf8a502ef7e49043672eaa"
+    },
+    {
+      "path": "three/examples/jsm/utils/BufferGeometryUtils.js",
+      "sha256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+    },
+    {
+      "path": "manifold-3d/manifold.js",
+      "sha256": "860b5c9702a807d1f93b9eb5b4fce15dd1de1af35c508301791986bc4e70c552"
+    },
+    {
+      "path": "meshoptimizer/meshopt_encoder.js",
+      "sha256": "1838ec71953c9008ad2eb06bb2ab34c588e3403ed7db2206420b72dcdef208cd"
+    },
+    {
+      "path": "meshoptimizer/meshopt_decoder.mjs",
+      "sha256": "d428e73a000057c6c94bfcedc3412d0c2dc14ca8800e88553aab05113ad2bf19"
+    },
+    {
+      "path": "meshoptimizer/meshopt_simplifier.js",
+      "sha256": "d2e80c60a84c700947f97ab4678cc222a5b9ab409a0745eef2dcaa79bb1ef922"
+    },
+    {
+      "path": "meshoptimizer/meshopt_clusterizer.js",
+      "sha256": "5fad5dde71f5a0736082d303164969da887ec9b5479f3b50c307d4d67e0844e9"
+    },
+    {
+      "path": "meshoptimizer/index.js",
+      "sha256": "f813b93618618437e042a11512ad0023faf1106795941d0522a742176718ad66"
+    },
+    {
+      "path": "qrcode-generator/dist/qrcode.mjs",
+      "sha256": "ea91d7118a5395289170da848b7c6758b996163bfbccf312591ab65a4911b7c0"
+    },
+    {
+      "path": "esbuild/lib/main.js",
+      "sha256": "ac0772cb9176e4dd1d896be746b82edff699103940c8535a286493cecb69bdee"
+    }
+  ],
+  "compilerOptions": {
+    "source": "upstream tsconfig.json: target ES2021 implies legacy class-field assignment",
+    "target": "ES2021",
+    "useDefineForClassFields": false
+  }
+}

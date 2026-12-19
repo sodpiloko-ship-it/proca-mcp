@@ -1,0 +1,23 @@
+{
+  "version": "0.1",
+  "procesos": [
+    {
+      "id": "guia-quirurgica",
+      "nombre": "Guía quirúrgica sobre CBCT",
+      "archivo": "procesos/guia-quirurgica.md",
+      "version": "0.1",
+      "estado": "en prueba",
+      "probado_con": [{ "modelo": "Claude", "caso": "MMDental 469 (CBCT público)", "fecha": "2026-12-18" }],
+      "referencia": "referencia/caso-469"
+    },
+    {
+      "id": "restauracion",
+      "nombre": "Restauraciones: corona, fijo, carilla y provisional",
+      "archivo": "procesos/restauracion.md",
+      "version": "0.1",
+      "estado": "en prueba",
+      "probado_con": [{ "modelo": "Claude", "caso": "Figshare 265 (provisional del 46)", "fecha": "2026-12-19" }],
+      "referencia": null
+    }
+  ]
+}

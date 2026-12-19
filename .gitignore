@@ -1,0 +1,19 @@
+# Datos de pacientes y salidas: nunca al repo
+**/casos/
+**/estado/
+**/out/
+**/respaldo*/
+**/node_modules/
+__pycache__/
+local.json
+*.stl
+*.ply
+*.dcm
+*.nii.gz
+!proca-mcp/blender-trazo/demo/*.stl
+# shim propio de corona (no viene de npm)
+!proca-mcp/corona/node_modules/
+!proca-mcp/corona/node_modules/**
+# la biblioteca PROCA sí va
+!articulador-doble-bisagra/diseno/anatomias-v2/STL/
+!articulador-doble-bisagra/diseno/anatomias-v2/STL/*.stl

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PROCA · Margen sobre tu escaneo</title>
+<link rel="stylesheet" href="/estilo.css">
+<style>
+body{overflow:hidden}
+#panel{position:fixed;left:22px;top:58px;width:430px;max-height:calc(100vh - 76px);overflow:auto;z-index:5;pointer-events:auto}
+#pistaClic{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:4;display:none}
+</style>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js","three/addons/":"/vendor/"}}</script>
+</head>
+<body class="modo-taller">
+<canvas id="lienzo" aria-label="Escaneo y margen"></canvas>
+<header class="marca"><span><b>PROCA</b> · Margen</span><span class="sello">sin validar en clínica</span></header>
+<aside id="panel" class="tarjeta"></aside>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script type="module" src="/margen.js"></script>
+</body>
+</html>

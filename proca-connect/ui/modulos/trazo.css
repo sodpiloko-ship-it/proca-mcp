@@ -1,0 +1,13 @@
+/* PROCA MCP · Copyright (C) 2026 PROCA · https://procaed.com · SPDX-License-Identifier: AGPL-3.0-only */
+:root{--bg:#e6e9eb;--line:#dce2e9;--txt:#162337;--dim:#516177;--acc:#1556bf}
+body{background:var(--fondo);overflow:hidden}
+#bar{background:var(--panel);border:1px solid #fff;border-radius:var(--r-panel);box-shadow:var(--sombra)}
+h1{color:var(--suave)}
+label.btn{background:#fff;color:var(--tinta);border:1px solid var(--linea);border-radius:var(--r)}
+label.btn:hover{background:var(--sobre)}
+.pri,.pri:hover{background:var(--acento);border-color:var(--acento);color:#fff}
+.it{background:#eef1f3}
+#props{border-color:var(--linea)}
+#err{color:var(--mal)}
+#msg{background:#20292f;color:#fff;border:0}
+#bar a[href]{color:var(--acento)!important}

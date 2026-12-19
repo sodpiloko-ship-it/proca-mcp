@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROCA R · Trazo</title>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/","three-mesh-bvh":"./vendor/three-mesh-bvh.module.js"}}</script>
+<style>
+:root{--bg:#0d0d0d;--panel:#171717;--line:#2c2c2c;--txt:#e8e8e8;--dim:#8a8a8a;--acc:#f28c1a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:13px system-ui,Segoe UI,sans-serif;overflow:hidden}
+#v{position:fixed;inset:0;display:block;touch-action:none;cursor:crosshair}
+#bar{position:fixed;top:10px;left:10px;width:236px;max-height:calc(100% - 20px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
+h1{font-size:12px;margin:0;letter-spacing:.06em;color:var(--dim);font-weight:600;text-transform:uppercase}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button,label.btn,select{background:#222;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;cursor:pointer}
+button:hover,label.btn:hover{border-color:#555}button:disabled{opacity:.4;cursor:default}
+button.on{border-color:var(--c,var(--acc));box-shadow:inset 0 0 0 1px var(--c,var(--acc))}
+.tipo{display:flex;align-items:center;gap:7px;width:100%;text-align:left}.tipo i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.pri{background:var(--acc);color:#111;border-color:var(--acc);font-weight:600;width:100%}
+.dim{color:var(--dim)}.lst{display:flex;flex-direction:column;gap:3px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:3px 6px;border-radius:5px;background:#1e1e1e;cursor:pointer;border:1px solid transparent}
+.it.sel{border-color:var(--c)}.it b{font-weight:500;display:flex;gap:6px;align-items:center}.it i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.it button{padding:0 6px;line-height:20px}
+input[type=range]{width:100%;accent-color:var(--acc)}small{color:var(--dim)}
+#props{display:none;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:6px;padding:8px}
+#props label{display:flex;justify-content:space-between;gap:8px;align-items:center}
+#props .full{flex-direction:column;align-items:stretch;gap:2px}
+#err{color:#ff8a80;font-size:12px;display:none}
+#msg{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 12px;max-width:80%}
+input[type=file]{display:none}
+</style><style data-tema-proca>
+/* tema-proca:inicio */
+/* PROCA MCP · Copyright (C) 2026 PROCA · https://procaed.com · SPDX-License-Identifier: AGPL-3.0-only */
+/* Tema PROCA Connect: los colores y formas del articulador (articulador-doble-bisagra/app/estilo.css).
+   Todos los módulos usan estas variables; lo propio de cada página va después, sin colores sueltos. */
+:root{
+  --pm-lote:'PM-fcacc38eddcc';
+  --tinta:#162337;--suave:#516177;--linea:#dce2e9;--marca:#112841;
+  --acento:#1556bf;--acento-fuerte:#163967;--acento-suave:#dbeaff;--acento-borde:#82adeb;--sobre:#e4eefc;
+  --panel:#fcfdfffa;--barra:#fafbfb;--fondo:#e6e9eb;--visor:radial-gradient(ellipse at 42% 36%,#f9fbfd,#d2dae3);
+  --sombra:0 6px 25px #10233d1a,0 1px 3px #10233d0e;--r:8px;--r-panel:15px;
+  --mal:#a3222d;--bien:#24664a;--der:#b04a12;--izq:#235a9e;--terminacion:#d6308f;
+  color-scheme:light;
+}
+body{font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--tinta);background:var(--fondo)}
+.proca-marca{font:900 21px/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:.09em;color:var(--marca)}
+.proca-panel{background:var(--panel);border:1px solid #fff;border-radius:var(--r-panel);box-shadow:var(--sombra)}
+button,select{font-family:inherit;color:var(--tinta);background:#fff;border:1px solid var(--linea);border-radius:var(--r);cursor:pointer}
+button:hover,select:hover{background:var(--sobre)}
+button.active,button[aria-pressed=true]{background:var(--acento-suave);color:var(--acento);border-color:var(--acento-borde)}
+button.principal,button.primary{background:var(--acento);border-color:var(--acento);color:#fff}
+button.principal:hover,button.primary:hover{background:var(--acento-fuerte);border-color:var(--acento-fuerte)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+/* PROCA MCP · Copyright (C) 2026 PROCA · https://procaed.com · SPDX-License-Identifier: AGPL-3.0-only */
+:root{--bg:#e6e9eb;--line:#dce2e9;--txt:#162337;--dim:#516177;--acc:#1556bf}
+body{background:var(--fondo);overflow:hidden}
+#bar{background:var(--panel);border:1px solid #fff;border-radius:var(--r-panel);box-shadow:var(--sombra)}
+h1{color:var(--suave)}
+label.btn{background:#fff;color:var(--tinta);border:1px solid var(--linea);border-radius:var(--r)}
+label.btn:hover{background:var(--sobre)}
+.pri,.pri:hover{background:var(--acento);border-color:var(--acento);color:#fff}
+.it{background:#eef1f3}
+#props{border-color:var(--linea)}
+#err{color:var(--mal)}
+#msg{background:#20292f;color:#fff;border:0}
+#bar a[href]{color:var(--acento)!important}
+/* tema-proca:fin */
+</style>
+</head><body>
+<canvas id="v"></canvas>
+<div id="bar">
+  <h1>PROCA R · Trazo</h1>
+  <div class="row"><label class="btn">Abrir STL<input id="file" type="file" accept=".stl"></label><button id="demo">Demo</button></div>
+  <div class="row"><button data-v="top">Superior</button><button data-v="bottom">Inferior</button><button data-v="front">Frente</button><label><input id="wire" type="checkbox"> malla</label></div>
+<div class="row"><button id="ret">Retenciones</button><button id="axis">Vista como eje</button></div>
+<small id="leyenda" hidden>Rojo · superficie oculta desde el eje fijado</small>
+<a style="display:block;color:#79dbff;margin:10px 0" href="./lineas.html" target="_blank" rel="noopener">Abrir Líneas PPR ↗</a>
+  <h1>Dibujar (spline)</h1>
+  <div id="tipos" class="lst"></div>
+  <div class="row"><button id="fin" disabled>Terminar</button><button id="undo">Quitar punto / último</button></div>
+  <div id="props">
+    <h1 id="ptitle">Selección</h1>
+    <label id="rClosed"><span>Cerrar curva</span><input id="closed" type="checkbox"></label>
+    <label id="rProfile"><span>Perfil</span><select id="profile"><option value="round">redondo</option><option value="oval">oval</option><option value="pear">pera</option></select></label>
+    <label id="rW" class="full"><span>Ancho <b id="wv"></b> mm <small id="wscope"></small></span><input id="w" type="range" min="0.2" max="10" step="0.05"></label>
+    <label id="rH" class="full"><span>Alto <b id="hv"></b> mm</span><input id="h" type="range" min="0.2" max="10" step="0.05"></label>
+    <label id="rHook" class="full"><span>Tamaño del gancho <b id="hkv"></b></span><input id="hk" type="range" min="0.25" max="3" step="0.05"></label>
+    <label id="rThick" class="full"><span>Grosor <b id="tv"></b> mm</span><input id="th" type="range" min="0.15" max="5" step="0.05"></label>
+    <label id="rRamp" class="full"><span>Rampa de borde <b id="ev"></b> mm</span><input id="er" type="range" min="0" max="5" step="0.1"></label>
+    <div id="err"></div>
+    <button id="delsel">Quitar este trazo</button>
+  </div>
+  <h1>Trazos</h1><div id="lista" class="lst"><span class="dim">Ninguno todavía</span></div>
+  <button id="save" class="pri" disabled>Guardar para Blender</button>
+  <button id="load">Recuperar guardado</button>
+  <small>Clic = punto del spline (arrastra para ajustarlo) · doble clic o Enter = terminar · clic en un trazo = seleccionarlo · arrastra sus puntos · Mayús+clic en el trazo = añadir punto · Supr = quitar punto · Ctrl+rueda = ancho, Alt+rueda = alto del punto · botón derecho = girar · central = mover · rueda = zoom</small>
+</div>
+<div id="msg">Abre un STL (el original.stl del caso, sin capas de bloqueo) o prueba el Demo.</div>
+<script type="module" src="./trazo.js?v=2"></script>
+</body></html>

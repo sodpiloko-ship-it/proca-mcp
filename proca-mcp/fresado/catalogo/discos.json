@@ -1,0 +1,52 @@
+{
+  "_nota": "Catálogo de discos. Las entradas con calibrado:false son de EJEMPLO: no vienen de ninguna ficha técnica y sirven sólo para probar el flujo. Antes de fresar hay que cargar la ficha del fabricante (alturas de capa, color, resistencia) y el factor de contracción impreso en la etiqueta del disco.",
+  "discos": {
+    "ejemplo-color-5": {
+      "nombre": "Ejemplo · multicapa sólo de color (5 capas)",
+      "calibrado": false,
+      "diametroMm": 98.5,
+      "diametroUtilMm": 90,
+      "factorContraccion": 1.25,
+      "capas": [
+        { "nombre": "Incisal", "hasta": 0.25, "color": "#f6f1e4" },
+        { "nombre": "Transición 1", "hasta": 0.40, "color": "#f1e8d2" },
+        { "nombre": "Transición 2", "hasta": 0.55, "color": "#ecdfc0" },
+        { "nombre": "Cuerpo", "hasta": 0.80, "color": "#e6d5ad" },
+        { "nombre": "Cervical", "hasta": 1.00, "color": "#dfca9a" }
+      ]
+    },
+    "ejemplo-composicion-4": {
+      "nombre": "Ejemplo · multicapa de composición (4 capas, la incisal más débil)",
+      "calibrado": false,
+      "diametroMm": 98.5,
+      "diametroUtilMm": 90,
+      "factorContraccion": 1.25,
+      "capas": [
+        { "nombre": "Incisal", "hasta": 0.25, "color": "#f6f1e4", "resistenciaMPa": 700 },
+        { "nombre": "Transición", "hasta": 0.45, "color": "#f0e6cf", "resistenciaMPa": 900 },
+        { "nombre": "Cuerpo", "hasta": 0.75, "color": "#e8d8b2", "resistenciaMPa": 1100 },
+        { "nombre": "Cervical", "hasta": 1.00, "color": "#e0cc9d", "resistenciaMPa": 1100 }
+      ]
+    },
+    "ejemplo-monocapa": {
+      "nombre": "Ejemplo · monocapa",
+      "calibrado": false,
+      "diametroMm": 98.5,
+      "diametroUtilMm": 90,
+      "factorContraccion": 1.25,
+      "capas": [
+        { "nombre": "Única", "hasta": 1.00, "color": "#ece0c4" }
+      ]
+    },
+    "ejemplo-pmma": {
+      "nombre": "Ejemplo · PMMA monocapa (sin contracción)",
+      "calibrado": false,
+      "diametroMm": 98.5,
+      "diametroUtilMm": 90,
+      "factorContraccion": 1.0,
+      "capas": [
+        { "nombre": "Única", "hasta": 1.00, "color": "#efe6d2" }
+      ]
+    }
+  }
+}

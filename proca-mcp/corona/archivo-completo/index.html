@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PROCA Ed · Una corona, cuatro mallas (MVP)</title>
+<link rel="stylesheet" href="/estilo.css">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js","three/addons/":"/vendor/"}}</script>
+</head>
+<body class="modo-historia">
+<canvas id="lienzo" aria-label="Modelo de estudio en la mesa con una corona"></canvas>
+<div id="etiquetas" aria-hidden="true"></div>
+
+<header class="marca">
+  <a href="#inicio"><b>PROCA</b> Ed</a>
+  <span class="sello">MVP · datos sintéticos</span>
+</header>
+
+<main id="inicio">
+  <section class="cap" data-cap="0">
+    <div class="tarjeta hero">
+      <p class="sobre">Diseño dental, explicado sobre la mesa</p>
+      <h1>Una corona es una cita entre cuatro mallas.</h1>
+      <p>Muñón, vecinos, encía y antagonista tienen que encontrarse en el milímetro correcto. Diseñar es prever dónde no lo harán, <em>antes</em> de que el trabajo llegue a la fresadora.</p>
+      <p class="pista">Baja para recorrer el modelo ↓</p>
+    </div>
+  </section>
+
+  <section class="cap" data-cap="1">
+    <div class="tarjeta">
+      <p class="sobre">1 · La interfaz</p>
+      <h2>Una pieza, cuatro vecinos, una línea.</h2>
+      <ul class="lista">
+        <li><b class="c-corona"></b> <span><b>Corona</b> la única malla que diseñas.</span></li>
+        <li><b class="c-munon"></b> <span><b>Muñón preparado</b> dónde asienta.</span></li>
+        <li><b class="c-margen"></b> <span><b>Margen</b> la línea donde la pieza termina y el diente empieza.</span></li>
+        <li><b class="c-vecino"></b> <span><b>Vecinos</b> contactos proximales.</span></li>
+        <li><b class="c-ant"></b> <span><b>Antagonista</b> lo que muerde.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cap" data-cap="2">
+    <div class="tarjeta">
+      <p class="sobre">2 · Los espacios</p>
+      <h2>Lo importante no es la malla: es lo que queda entre mallas.</h2>
+      <div class="espacios" id="espaciosHistoria"></div>
+      <p class="nota">Cifras medidas sobre este modelo con la zirconia monolítica como material de referencia.</p>
+    </div>
+  </section>
+
+  <section class="cap" data-cap="3">
+    <div class="tarjeta">
+      <p class="sobre">3 · Prever</p>
+      <h2>Casi todo lo que arruina un trabajo se decide en estas fronteras.</h2>
+      <div class="fallo" id="falloHistoria"><b></b><span></span></div>
+      <p class="nota">Cada caso se repite en cada corona. Detectarlo a tiempo es el oficio.</p>
+    </div>
+  </section>
+
+  <section class="cap" data-cap="4">
+    <div class="tarjeta">
+      <p class="sobre">4 · Lo mismo, con IA</p>
+      <h2>Tú marcas el margen y la posición. El LLM corrige lo demás.</h2>
+      <p>Es el mismo proceso, pero el margen y la posición son las únicas decisiones que quedan en tus manos. Espacios, contactos, oclusión y paredes los recorta y verifica el LLM desde el hub de PROCA.</p>
+      <div class="antes-despues"><button class="chip" data-corregir="0">Sin corregir</button><button class="chip" data-corregir="1">Con el LLM</button></div>
+      <div class="fallo" id="resultadoCorreccion"><b></b><span></span></div>
+      <a class="boton principal" href="#taller">Probarlo: coronas y fijos de hasta 3 unidades ↓</a>
+    </div>
+  </section>
+
+  <section id="taller" class="cap taller">
+    <div class="tarjeta panel">
+      <p class="sobre">Taller · desde el MCP de PROCA</p>
+      <ol class="pasos" id="pasos">
+        <li data-p="1"><button><i>1</i>Malla</button></li>
+        <li data-p="2"><button><i>2</i>Margen</button></li>
+        <li data-p="3"><button><i>3</i>Diente</button></li>
+        <li data-p="4"><button><i>4</i>Entrega</button></li>
+      </ol>
+      <div id="panel"></div>
+    </div>
+  </section>
+</main>
+
+<div id="aviso" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

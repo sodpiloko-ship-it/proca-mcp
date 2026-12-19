@@ -1,0 +1,11 @@
+/* PROCA MCP · Copyright (C) 2026 PROCA · https://procaed.com · SPDX-License-Identifier: AGPL-3.0-only */
+:root{--bg:#e6e9eb;--ink:#162337;--ink2:#516177;--tarjeta:#fcfdfffa;--teal:#1556bf;--azul:#235a9e;--rojo:#a3222d;--ok:#24664a}
+h1,h2,.dato b{font-family:"Segoe UI",system-ui,sans-serif;color:var(--marca)}
+.marca{background:transparent}
+.marca a b,.marca b{font-weight:900;letter-spacing:.09em;color:var(--marca)}
+.sello{background:var(--panel)}
+.tarjeta{border:1px solid #fff;border-radius:var(--r-panel);box-shadow:var(--sombra)}
+.chip,.boton,.pasos button{border-radius:var(--r)}
+.boton.principal:hover{background:var(--acento-fuerte)}
+.chip.on:hover,.chip[aria-pressed="true"]:hover{background:var(--ink)}
+.pasos li.on button{background:#eff5ff}
