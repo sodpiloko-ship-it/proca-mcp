@@ -21,16 +21,12 @@ PAGINAS = {
     "panel": "proca-connect/connect.html",
     "union": f"{MCP}/articulador/pagina.html",
     "corona": f"{MCP}/corona/estilo.css",
-    "trazo": f"{MCP}/blender-trazo/web/index.html",
     "guarda": f"{MCP}/guarda/index.html",
 }
 # colores que las paginas ponen desde JavaScript: (archivo, antes, despues)
 COLORES = [
     (f"{MCP}/corona/margen.js", "new THREE.Color('#ece7dd')", "new THREE.Color('#e6e9eb')"),
     (f"{MCP}/guarda/app.js", "setClearColor(0xece7dd)", "setClearColor(0xe6e9eb)"),
-    (f"{MCP}/blender-trazo/web/trazo.js", "new THREE.Color(0x0d0d0d)", "new THREE.Color(0xe6e9eb)"),
-    (f"{MCP}/blender-trazo/web/trazo.js", "color: 0xffffff, depthTest: false, transparent: true", "color: 0x163967, depthTest: false, transparent: true"),
-    (f"{MCP}/blender-trazo/web/trazo.js", "color: i === selPunto ? 0xffffff :", "color: i === selPunto ? 0x163967 :"),
     (f"{MCP}/articulador/pagina.html", "escena.background = new THREE.Color(0xffffff)", "escena.background = new THREE.Color(0xe6e9eb)"),
     (f"{MCP}/articulador/pagina.html", "g.inferior, 0x9fbde0)", "g.inferior, 0xdde3e6)"),
     (f"{MCP}/articulador/pagina.html", "g.superior, 0xdcbc98)", "g.superior, 0xe7e0d0)"),
